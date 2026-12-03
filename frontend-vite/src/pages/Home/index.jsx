@@ -25,15 +25,25 @@ export default function Home({ progress }) {
   const [visibility, setVisibility] = useState(false);
   const cardRef = useRef({});
 
+  /*
+   * Seções que aparecem ao rolar. Quem já apareceu fica no ESTADO (revealed),
+   * e a classe sai do JSX. Antes o observer fazia classList.add("showSection")
+   * direto no DOM: ao trocar o tema, o styled-components gera classe nova para
+   * <ProjectsSection>, o React reescreve o atributo class e o "showSection"
+   * adicionado por fora se perdia → os projetos sumiam.
+   */
+  const [revealed, setRevealed] = useState(() => new Set());
+  const sectionRefs = useRef([]);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("showSection");
-            entry.target.classList.remove("hiddenSection");
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          const index = Number(entry.target.dataset.reveal);
+          // new Set(prev): estado novo (o React só re-renderiza se a referência mudar)
+          setRevealed((prev) => new Set(prev).add(index));
+          observer.unobserve(entry.target);
         });
       },
       {
@@ -41,14 +51,18 @@ export default function Home({ progress }) {
         rootMargin: "0px 0px -1% 0px",
       },
     );
-    const sections = document.querySelectorAll("section");
-    sections.forEach((sec, index) => {
-      sec.classList.add("baseSection");
-      if (index !== 0) sec.classList.add("hiddenSection");
-      observer.observe(sec);
-    });
+    sectionRefs.current.forEach((section) => section && observer.observe(section));
     return () => observer.disconnect();
   }, []);
+
+  // Props de cada seção: ref (para o observer), índice e a classe certa
+  const reveal = (index) => ({
+    ref: (el) => {
+      sectionRefs.current[index] = el;
+    },
+    "data-reveal": index,
+    className: `baseSection ${revealed.has(index) ? "showSection" : "hiddenSection"}`,
+  });
 
   useEffect(() => {
     progress.start();
@@ -92,18 +106,18 @@ export default function Home({ progress }) {
         )}
 
         {/* HERO */}
-        <section className="hiddenSection">
+        <section {...reveal(0)}>
           <Hero progress={progress} />
         </section>
 
         {/* STACK + TRAJETÓRIA */}
-        <section className="hiddenSection">
+        <section {...reveal(1)}>
           <TechGrid />
           <Timeline />
         </section>
 
         {/* PROJETOS */}
-        <ProjectsSection className="hiddenSection">
+        <ProjectsSection {...reveal(2)}>
           <SectionTitle numeral="参" kicker="Portfólio" title="Projetos recentes" />
           <Content>
             <Cards
@@ -122,7 +136,7 @@ export default function Home({ progress }) {
         </ProjectsSection>
 
         {/* FOOTER */}
-        <section className="hiddenSection">
+        <section {...reveal(3)}>
           <Footer />
         </section>
       </Container>
