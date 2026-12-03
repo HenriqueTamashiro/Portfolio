@@ -1,16 +1,11 @@
 import styled, { keyframes } from "styled-components";
+import { rippleCurrent } from "../Ripples/shape";
 
 /* Mesmo balanço das ondas do Hero (sobe, desliza e inclina a partir da base) */
 const swell = keyframes`
   0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
   50%  { transform: translate3d(var(--drift), -8px, 0) rotate(var(--tilt)); }
   100% { transform: translate3d(0, 0, 0) rotate(0deg); }
-`;
-
-/* Linhas de água: cada camada desliza num ritmo diferente (paralaxe) */
-const current = keyframes`
-  0%   { transform: translate3d(-90px, 0, 0); }
-  100% { transform: translate3d(85px, 0, 0); }
 `;
 
 
@@ -46,6 +41,9 @@ export const StyledFooter = styled.footer`
     left: -3vw;
     /* largura medida pela altura do mar: a onda (proporção 0.73) sempre cabe */
     width: calc(var(--sea-h) * 1.12);
+    /* base transparente na imagem (~10% da altura = 7,3% da largura):
+       desce essa diferença para esconder a base no mar como a da direita */
+    bottom: calc(var(--sea-h) * 0.08 - var(--sea-h) * 1.12 * 0.073);
     --drift: 8px;
     --tilt: -0.8deg;
     --period: 9s;
@@ -66,11 +64,11 @@ export const StyledFooter = styled.footer`
     left: 0;
     bottom: -1px; /* cobre a fresta de subpixel com a barra */
     width: 100%;
-    height: clamp(44px, 7vw, 96px);
+    height: clamp(60px, 8vw, 125px); /* ondas maiores = faixa mais alta (ver Ripples/shape.js) */
   }
 
   .parallax > use {
-    animation: ${current} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+    animation: ${rippleCurrent} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
   }
   .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(${({ theme }) => theme.rgb.blue}, 0.12); }
   .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(${({ theme }) => theme.rgb.mist}, 0.6); }

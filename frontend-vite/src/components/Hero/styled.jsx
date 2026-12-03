@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import { rippleCurrent } from "../Ripples/shape";
 
 /* ---------- Movimentos sutis ---------- */
 
@@ -27,11 +28,6 @@ const sheen = keyframes`
   100%     { background-position: -60% 0; }
 `;
 
-/* Linhas de água: cada camada desliza num ritmo diferente (paralaxe) */
-const current = keyframes`
-  0%   { transform: translate3d(-90px, 0, 0); }
-  100% { transform: translate3d(85px, 0, 0); }
-`;
 
 export const HeroStyle = styled.section`
   --sea-h: clamp(170px, 34vh, 380px);
@@ -288,8 +284,13 @@ export const HeroStyle = styled.section`
 
   /* Crista curvando para a direita, ancorada no canto esquerdo */
   .wave-slot.left {
+    --wl: min(44vw, 640px);
     left: -3vw;
-    width: min(44vw, 640px);
+    width: var(--wl);
+    /* O desenho desta imagem acaba a ~89% da altura (o resto é transparente);
+       o da direita vai até ~99%. Desce 10% da altura (= 7,3% da largura,
+       proporção 936/1280) para a base ficar escondida no mar igual à direita */
+    bottom: calc(10px - var(--wl) * 0.073);
   }
   .wave-slot.left img {
     --drift: 10px;
@@ -318,11 +319,11 @@ export const HeroStyle = styled.section`
     left: 0;
     bottom: -1px;
     width: 100%;
-    height: clamp(44px, 8vh, 90px);
+    height: clamp(60px, 11vh, 125px);
   }
 
   .parallax > use {
-    animation: ${current} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+    animation: ${rippleCurrent} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
   }
   .parallax > use:nth-child(1) {
     animation-delay: -2s;
@@ -362,7 +363,7 @@ export const HeroStyle = styled.section`
     }
 
     .wave-slot.left {
-      width: 64vw;
+      --wl: 64vw;
       left: -14vw;
     }
     .wave-slot.right {

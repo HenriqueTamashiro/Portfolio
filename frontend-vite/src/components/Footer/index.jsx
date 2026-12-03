@@ -1,8 +1,8 @@
-import { useId } from "react";
 import emblem from "../../assets/imgs/kintsugi/emblem.webp";
 import { useTheme } from "styled-components";
 import { StyledFooter } from "./styled";
 import Icon from "../Icon";
+import Ripples from "../Ripples";
 
 /*
  * Rodapé com o mesmo mar da base do Hero:
@@ -14,7 +14,6 @@ export default function Footer() {
   // Mesmas ondas do Hero, na versão do modo atual (ver themes/kintsugi.jsx)
   const { waveGreat: waveLeft, waveGreatSm: waveLeftSm, waveRight, waveRightSm } =
     useTheme().images;
-  const waveId = `footer-${useId().replace(/:/g, "")}`; // ids de SVG não aceitam ":"
 
   return (
     <StyledFooter>
@@ -42,25 +41,7 @@ export default function Footer() {
           loading="lazy"
         />
 
-        <svg
-          className="ripples"
-          viewBox="0 24 150 28"
-          preserveAspectRatio="none"
-          shapeRendering="auto"
-        >
-          <defs>
-            <path
-              id={waveId}
-              d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"
-            />
-          </defs>
-          <g className="parallax">
-            <use href={`#${waveId}`} x="48" y="0" />
-            <use href={`#${waveId}`} x="48" y="3" />
-            <use href={`#${waveId}`} x="48" y="5" />
-            <use href={`#${waveId}`} x="48" y="7" />
-          </g>
-        </svg>
+        <Ripples />
       </div>
 
       <div className="bar">

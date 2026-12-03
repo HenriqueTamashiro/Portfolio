@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import WaveLink from "../WaveTransition/WaveLink";
 import { useWaveTransition } from "../WaveTransition/context";
 import { HeroStyle } from "./styled";
+import Ripples from "../Ripples";
 import ornament from "../../assets/imgs/kintsugi/ornament.webp";
 import { useTheme } from "styled-components";
 
@@ -30,7 +31,6 @@ export default function Hero({ progress }) {
     waveRight,
     waveRightSm,
   } = images;
-  const waveId = useId().replace(/:/g, ""); // ids de SVG não aceitam ":"
   const imgs = useRef({});
   // Animações de entrada só começam quando o loading (splash ou mar) sai da frente
   const { phase } = useWaveTransition();
@@ -150,25 +150,7 @@ export default function Hero({ progress }) {
           />
         </div>
 
-        <svg
-          className="ripples"
-          viewBox="0 24 150 28"
-          preserveAspectRatio="none"
-          shapeRendering="auto"
-        >
-          <defs>
-            <path
-              id={waveId}
-              d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"
-            />
-          </defs>
-          <g className="parallax">
-            <use href={`#${waveId}`} x="48" y="0" />
-            <use href={`#${waveId}`} x="48" y="3" />
-            <use href={`#${waveId}`} x="48" y="5" />
-            <use href={`#${waveId}`} x="48" y="7" />
-          </g>
-        </svg>
+        <Ripples />
       </div>
     </HeroStyle>
   );
