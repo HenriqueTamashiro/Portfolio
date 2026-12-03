@@ -28,7 +28,6 @@ const sheen = keyframes`
   100%     { background-position: -60% 0; }
 `;
 
-
 export const HeroStyle = styled.section`
   --sea-h: clamp(170px, 34vh, 380px);
 
@@ -235,6 +234,7 @@ export const HeroStyle = styled.section`
     background: ${({ theme }) => theme.palette.indigo};
     transform: translateY(-2px);
     box-shadow: 0 10px 24px rgba(${({ theme }) => theme.rgb.shadow}, 0.22);
+    color: white;
   }
 
   .btn.gold {
@@ -359,7 +359,9 @@ export const HeroStyle = styled.section`
      */
     .fuji {
       --fw: 118vw; /* maior que a tela: as laterais (névoa) ficam cortadas */
-      top: calc(51.5% - 70px - var(--fw) * 0.121); /* pico atrás da base do kanji */
+      top: calc(
+        51.5% - 70px - var(--fw) * 0.121
+      ); /* pico atrás da base do kanji */
     }
 
     .wave-slot.left {
