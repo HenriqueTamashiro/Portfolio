@@ -48,19 +48,43 @@ export default createGlobalStyle`
     line-height: inherit;
   }
 
+  /* Cor sólida do papel fica no <html>: o <body> precisa ser transparente
+     para a camada body::before (z-index -1) aparecer por cima desta cor */
+  html {
+    background-color: ${({ theme }) => theme.colors.primaryDarkColor};
+  }
+
   body {
     font-family: ${({ theme }) => theme.fonts?.sans ?? '"Inter", sans-serif'};
     -webkit-font-smoothing: antialiased; /* traço mais limpo no Montserrat leve */
     min-height: 100vh;
+    position: relative; /* referência do body::before (cobre a página toda) */
     color: ${({ theme }) => theme.colors.textColor};
-    background-color: ${({ theme }) => theme.colors.primaryDarkColor};
-    /* Papel washi: fibras bem leves (ruído SVG) + luz quente difusa */
+  }
+
+  /*
+   * Papel washi: fibras bem leves (ruído SVG) + luz quente no topo da página
+   * e fria no fim. Camada do tamanho do DOCUMENTO inteiro; cada brilho ocupa
+   * uma área de 1 tela (100vh) e some (transparent) antes da borda dela.
+   *
+   * Antes: background-attachment: fixed no body. Onde o "fixed" não vale
+   * (Safari do iPhone, captura de página inteira), o brilho de baixo era
+   * cortado na altura de 1 tela → linha horizontal no fundo (visível no escuro).
+   */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
       radial-gradient(ellipse at 20% 0%, ${({ theme }) => theme.palette.glowWarm} 0%, transparent 55%),
       radial-gradient(ellipse at 80% 100%, ${({ theme }) => theme.palette.glowCool} 0%, transparent 60%);
-    background-attachment: fixed;
-    -webkit-font-smoothing: antialiased;
+    /* ruído: ladrilho repetido | brilhos: 1 tela cada, sem repetir */
+    background-size: 220px 220px, 100% 100vh, 100% 100vh;
+    background-position: 0 0, top, bottom;
+    background-repeat: repeat, no-repeat, no-repeat;
   }
 
   ::selection {
@@ -80,8 +104,17 @@ export default createGlobalStyle`
     border: 0;
   }
 
-  html, body, #root {
+  /* body e #root: altura MÍNIMA de 1 tela, crescendo com o conteúdo.
+     Com height: 100% eles paravam na altura da tela e o conteúdo "vazava";
+     o fundo do body (brilhos + fibras) terminava ali, formando uma linha. */
+  html {
     height: 100%;
+  }
+  body, #root {
+    min-height: 100%;
+  }
+
+  html, body, #root {
     scrollbar-color: ${({ theme }) => theme.colors.primaryGlow} transparent;
     scrollbar-width: thin;
   }
