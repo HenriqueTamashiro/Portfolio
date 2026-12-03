@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import WaveLink from "../WaveTransition/WaveLink";
 import { useWaveTransition } from "../WaveTransition/context";
 import { HeroStyle } from "./styled";
 import Ripples from "../Ripples";
+import useImageProgress from "../../hooks/useImageProgress";
 import ornament from "../../assets/imgs/kintsugi/ornament.webp";
 import { useTheme } from "styled-components";
 
@@ -31,7 +32,6 @@ export default function Hero({ progress }) {
     waveRight,
     waveRightSm,
   } = images;
-  const imgs = useRef({});
   // Animações de entrada só começam quando o loading (splash ou mar) sai da frente
   const { phase } = useWaveTransition();
   const [live, setLive] = useState(false);
@@ -39,29 +39,8 @@ export default function Hero({ progress }) {
     if (["splash-out", "revealing", "idle"].includes(phase)) setLive(true);
   }, [phase]);
 
-  // Registra as imagens e, se já vierem do cache (complete === true),
-  // marca como prontas na hora — o onLoad pode ter disparado antes do efeito.
-  useEffect(() => {
-    if (!progress) return;
-    progress.register(...CRITICAL);
-    // Próximo frame: roda depois do progress.start() da Home (efeito do pai
-    // executa após o do filho e zeraria o status "Success").
-    const frame = requestAnimationFrame(() => {
-      CRITICAL.forEach((id) => {
-        if (imgs.current[id]?.complete) progress.done(id);
-      });
-    });
-    return () => cancelAnimationFrame(frame);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const track = (id) => ({
-    ref: (el) => {
-      imgs.current[id] = el;
-    },
-    onLoad: () => progress?.done(id),
-    onError: () => progress?.done(id),
-  });
+  // Kanji e ondas seguram o loading; seguro contra cache (ver o hook)
+  const track = useImageProgress(progress, CRITICAL);
 
   return (
     <HeroStyle className={live ? "live" : undefined}>

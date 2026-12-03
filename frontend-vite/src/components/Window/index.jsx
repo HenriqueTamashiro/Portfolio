@@ -3,6 +3,7 @@ import { Posts } from "../../Placeholder/data2.jsx";
 import { useEffect } from "react";
 import { useTheme } from "styled-components";
 import ornament from "../../assets/imgs/kintsugi/ornament.webp";
+import useImageProgress from "../../hooks/useImageProgress";
 
 /*
  * Sobre (layout do Figma): retrato no círculo de ouro, Fuji e ondas na base,
@@ -11,8 +12,10 @@ import ornament from "../../assets/imgs/kintsugi/ornament.webp";
 export default function Window({ img, progress }) {
   // fujiSm (480px): o Fuji aqui tem ~200px na tela; a versão maior seria desperdício
   const { fujiSm: fuji, wavePair } = useTheme().images; // versão do modo claro/escuro
+  // Retrato segura o loading; seguro contra cache (ver o hook)
+  const track = useImageProgress(progress, ["post-about-image"]);
   useEffect(() => {
-    progress.register("post-about-render", "post-about-image");
+    progress.register("post-about-render");
 
     requestAnimationFrame(() => {
       progress.done("post-about-render");
@@ -29,8 +32,7 @@ export default function Window({ img, progress }) {
               <img
                 src={img}
                 alt="Henrique Tamashiro"
-                onLoad={() => progress.done("post-about-image")}
-                onError={() => progress.done("post-about-image")}
+                {...track("post-about-image")}
               />
             </div>
           </div>

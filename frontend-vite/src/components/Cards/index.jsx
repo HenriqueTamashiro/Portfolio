@@ -6,6 +6,7 @@ import LazyVideo from "../LazyVideo";
 import Icon from "../Icon";
 import { useTheme } from "styled-components";
 import { themedMedia } from "../../assets/Media/Videos";
+import useImageProgress from "../../hooks/useImageProgress";
 
 const isVideo = (src = "") => /\.(mp4|webm|ogg)$/i.test(src);
 
@@ -47,13 +48,12 @@ export default function Cards({
     };
   }, []);
 
-  useEffect(() => {
-    slicedPosts.forEach((post) => {
-      progress.register(`media-${post.id}`);
-      // Vídeo só baixa quando aparece na tela (LazyVideo): não segura o loading
-      if (isVideo(post.img)) progress.done(`media-${post.id}`);
-    });
-  }, []);
+  // Só imagens seguram o loading: vídeo só baixa quando aparece na tela
+  // (LazyVideo). O hook também cobre imagem que já vem do cache (F5).
+  const track = useImageProgress(
+    progress,
+    slicedPosts.filter((post) => !isVideo(post.img)).map((post) => `media-${post.id}`),
+  );
 
   return (
     <StyledCards>
@@ -86,8 +86,7 @@ export default function Cards({
                   src={themedMedia(post.img, mode)}
                   alt={post.title}
                   onClick={() => handleClick(post.id)}
-                  onLoad={() => progress.done(`media-${post.id}`)}
-                  onError={() => progress.done(`media-${post.id}`)}
+                  {...track(`media-${post.id}`)}
                 />
               )}
             </div>
