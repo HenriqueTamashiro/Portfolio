@@ -63,16 +63,25 @@ export const HeroStyle = styled.section`
     pointer-events: none;
   }
 
+  /*
+   * Fuji ancorado pelo PICO: fica 90px acima do logo (atrás da base do kanji).
+   * O conteúdo é centralizado → o logo fica perto de 50% da altura do Hero.
+   * No arquivo, o pico está a 28.3% da altura e a proporção é 889:380, então
+   * a distância do topo da imagem até o pico = largura × 0.283 / 2.339 ≈ × 0.121.
+   */
   .fuji {
+    --fw: min(84vw, 1080px);
     position: absolute;
-    left: 51%;
-    bottom: calc(var(--sea-h) * 0.55);
-    width: min(78vw, 900px);
+    top: calc(50% - 90px - var(--fw) * 0.121);
+    left: 50%;
+    width: var(--fw);
+    max-width: none; /* o Tailwind limita img a 100%: no celular cortava os 118vw */
     height: auto; /* width/height no <img> só reservam a proporção */
     opacity: 0.55;
-    transform: translate3d(-50%, 0, 0); /* fixa: a montanha não se move */
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
-    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    /* fixa (sem animação). -50% centraliza; +3.8% leva o pico (3.8% à esquerda no arquivo) ao centro */
+    transform: translate3d(calc(-50% + 3.8%), 0, 0);
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
   }
 
   /* ---------- Conteúdo central ---------- */
@@ -348,12 +357,8 @@ export const HeroStyle = styled.section`
      * em relação ao meio acompanha o logo em qualquer altura de tela.
      */
     .fuji {
-      top: calc(51.5% - 70px); /* pico atrás da base do kanji */
-      bottom: auto;
-      width: 118vw; /* maior que a tela: as laterais (névoa) ficam cortadas */
-      /* -50% centraliza; +3.8% leva o pico (3.8% à esquerda no arquivo) ao centro */
-      left: 50%;
-      transform: translate3d(calc(-50% + 3.8%), 0, 0);
+      --fw: 118vw; /* maior que a tela: as laterais (névoa) ficam cortadas */
+      top: calc(51.5% - 70px - var(--fw) * 0.121); /* pico atrás da base do kanji */
     }
 
     .wave-slot.left {

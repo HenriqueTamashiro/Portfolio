@@ -14,6 +14,7 @@ import wavePair from "../../assets/imgs/kintsugi/wave-pair.webp";
 import waveSolo from "../../assets/imgs/kintsugi/wave-solo.webp";
 import fuji from "../../assets/imgs/kintsugi/fuji.webp";
 import fujiSm from "../../assets/imgs/kintsugi/fuji-480.webp";
+import fujiLg from "../../assets/imgs/kintsugi/fuji-1400.webp";
 import kanji from "../../assets/imgs/kintsugi/kanji-tamashiro.webp";
 import kanjiSm from "../../assets/imgs/kintsugi/kanji-tamashiro-400.webp";
 import profile from "../../assets/imgs/kintsugi/profile.webp"; // blazer marinho
@@ -31,6 +32,7 @@ import wavePairDark from "../../assets/imgs/kintsugi/wave-pair-dark.webp";
 import waveSoloDark from "../../assets/imgs/kintsugi/wave-solo-dark.webp";
 import fujiDark from "../../assets/imgs/kintsugi/fuji-dark.webp";
 import fujiSmDark from "../../assets/imgs/kintsugi/fuji-480-dark.webp";
+import fujiLgDark from "../../assets/imgs/kintsugi/fuji-1400-dark.webp";
 import kanjiDark from "../../assets/imgs/kintsugi/kanji-tamashiro-dark.webp";
 import kanjiSmDark from "../../assets/imgs/kintsugi/kanji-tamashiro-400-dark.webp";
 
@@ -110,8 +112,9 @@ const lightImages = {
   waveCurlSm,
   wavePair,
   waveSolo,
-  fuji,
-  fujiSm,
+  fuji, // 960px
+  fujiSm, // 480px
+  fujiLg, // 1400px (Hero em telas grandes ou de alta densidade)
   kanji,
   kanjiSm,
 };
@@ -131,6 +134,7 @@ const darkImages = {
   waveSolo: waveSoloDark,
   fuji: fujiDark,
   fujiSm: fujiSmDark,
+  fujiLg: fujiLgDark,
   kanji: kanjiDark,
   kanjiSm: kanjiSmDark,
 };

@@ -24,6 +24,7 @@ export default function Hero({ progress }) {
     kanjiSm,
     fuji,
     fujiSm,
+    fujiLg,
     waveGreat: waveLeft, // renomeia: aqui ela é a onda da esquerda
     waveGreatSm: waveLeftSm,
     waveRight,
@@ -68,10 +69,10 @@ export default function Hero({ progress }) {
         <img
           className="fuji"
           src={fuji}
-          srcSet={`${fujiSm} 480w, ${fuji} 889w`}
-          sizes="min(78vw, 900px)"
-          width="889"
-          height="380"
+          srcSet={`${fujiSm} 480w, ${fuji} 960w, ${fujiLg} 1400w`}
+          sizes="(max-width: 720px) 118vw, min(84vw, 1080px)" /* = larguras de ./styled.jsx */
+          width="1400"
+          height="599"
           alt=""
           draggable="false"
         />

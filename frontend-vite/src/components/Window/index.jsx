@@ -9,7 +9,8 @@ import ornament from "../../assets/imgs/kintsugi/ornament.webp";
  * ornamento, nome e apresentação centralizados; as áreas de atuação vêm abaixo.
  */
 export default function Window({ img, progress }) {
-  const { fuji, wavePair } = useTheme().images; // versão do modo claro/escuro
+  // fujiSm (480px): o Fuji aqui tem ~200px na tela; a versão maior seria desperdício
+  const { fujiSm: fuji, wavePair } = useTheme().images; // versão do modo claro/escuro
   useEffect(() => {
     progress.register("post-about-render", "post-about-image");
 
