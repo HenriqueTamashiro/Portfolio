@@ -16,11 +16,6 @@ const rise = keyframes`
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
 `;
 
-const float = keyframes`
-  0%, 100% { transform: translate3d(-50%, 0, 0); }
-  50%      { transform: translate3d(-50%, -6px, 0); }
-`;
-
 const fadeUp = keyframes`
   from { opacity: 0; transform: translate3d(0, 14px, 0); }
   to   { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -75,8 +70,7 @@ export const HeroStyle = styled.section`
     width: min(78vw, 900px);
     height: auto; /* width/height no <img> só reservam a proporção */
     opacity: 0.55;
-    transform: translate3d(-50%, 0, 0);
-    animation: ${float} 14s ease-in-out infinite;
+    transform: translate3d(-50%, 0, 0); /* fixa: a montanha não se move */
     -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
     mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   }
@@ -347,6 +341,21 @@ export const HeroStyle = styled.section`
   @media (max-width: 720px) {
     --sea-h: clamp(140px, 26vh, 220px);
 
+    /*
+     * Fuji no celular: maior e logo abaixo do kanji.
+     * Pela base (sea-h) ele caía atrás dos botões. O conteúdo é centralizado,
+     * então o logo fica sempre perto de 51% da altura → ancorar pelo TOPO
+     * em relação ao meio acompanha o logo em qualquer altura de tela.
+     */
+    .fuji {
+      top: calc(51.5% - 70px); /* pico atrás da base do kanji */
+      bottom: auto;
+      width: 118vw; /* maior que a tela: as laterais (névoa) ficam cortadas */
+      /* -50% centraliza; +3.8% leva o pico (3.8% à esquerda no arquivo) ao centro */
+      left: 50%;
+      transform: translate3d(calc(-50% + 3.8%), 0, 0);
+    }
+
     .wave-slot.left {
       width: 64vw;
       left: -14vw;
@@ -385,7 +394,6 @@ export const HeroStyle = styled.section`
 
   /* ---------- Acessibilidade: sem movimento contínuo ---------- */
   @media (prefers-reduced-motion: reduce) {
-    .fuji,
     .wave-slot img,
     .kanji::after,
     .parallax > use {

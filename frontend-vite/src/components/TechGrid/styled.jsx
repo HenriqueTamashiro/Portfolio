@@ -15,7 +15,7 @@ export const TechGridStyle = styled.section`
     z-index: -1;
     ${({ theme }) =>
       seigaiha(theme.palette.paper, `${theme.palette.gold}12`, 90)}
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 98%, transparent 100%);
     mask-image: linear-gradient(
       180deg,
       transparent 0%,
