@@ -3,7 +3,7 @@ import { seigaiha } from "../../styles/patterns";
 
 /*
  * ENTRE PÁGINAS — véu de mármore + uma onda atravessando a tela
- *   (wave-solo.webp = "Grande Onda Japonesa em Azul e Dourado", 1930×634,
+ *   (wave-solo.webp = "Grande Onda Japonesa em Azul e Dourado", 5600×1840 = largura máxima exibida (ampliada com IA a partir da 1930×634),
  *   proporção 3.044).
  *
  *   .wave : --w = max(285vw, 470vh), até 5600px. Medido na imagem: a parte

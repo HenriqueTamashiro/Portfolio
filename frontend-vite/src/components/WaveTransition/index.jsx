@@ -55,7 +55,7 @@ export default function WaveTransitionProvider({ children }) {
   useEffect(() => clearTimers, [clearTimers]);
 
   /*
-   * A onda (~140–240 kB) só é usada na 1ª troca de página. Baixá-la junto com a
+   * A onda (~1 MB, 5600px) só é usada na 1ª troca de página. Baixá-la junto com a
    * abertura disputava banda com o kanji do Hero (o LCP). Agora ela entra
    * no DOM só quando o site fica ocioso depois do splash, e é decodificada
    * nesse momento: a 1ª transição continua sem engasgo.
@@ -155,8 +155,8 @@ export default function WaveTransitionProvider({ children }) {
           {waveLoaded && (
             <img
               src={wave}
-              width="1930"
-              height="634"
+              width="5600"
+              height="1840"
               alt=""
               draggable="false"
             />

@@ -215,7 +215,11 @@ function makeTheme(name, palette, { images, shadow }) {
 
       gradients: {
         primary: css`
-          background: linear-gradient(135deg, ${palette.paper} 0%, ${palette.paperDeep} 100%);
+          background: linear-gradient(
+            135deg,
+            ${palette.paper} 0%,
+            ${palette.paperDeep} 100%
+          );
         `,
         gold: `linear-gradient(100deg, ${palette.goldDark} 0%, ${palette.goldLight} 45%, ${palette.gold} 60%, ${palette.goldDark} 100%)`,
       },
