@@ -1,67 +1,81 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Footer from "../../components/Footer";
 import LoaderWrapper from "../../components/LoaderWrapper";
+import KintsugiBackdrop from "../../components/KintsugiBackdrop";
+import SectionTitle from "../../components/SectionTitle";
 import { Posts } from "../../Placeholder/data.jsx";
 import ProjectTagIcon from "../../components/ProjectTagIcon";
 import { Content, Holder } from "./styled";
 
+const isVideo = (src = "") => /\.(mp4|webm|ogg)$/i.test(src);
+const formatDate = (date) => (date ? new Date(date).toLocaleDateString("pt-BR") : "");
+
+// Mais recente primeiro (fora do componente: não recalcula a cada render)
+const sortedPosts = [...Posts].sort(
+  (a, b) => new Date(b.created_at) - new Date(a.created_at),
+);
+
 export default function Projects({ progress }) {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeProjectId, setActiveProjectId] = useState(Posts[0]?.id ?? null);
+  const [activeProjectId, setActiveProjectId] = useState(
+    sortedPosts[0]?.id ?? null,
+  );
+  const mainRef = useRef(null);
 
-  const activeProject = useMemo(() => {
-    return (
-      Posts.find((post) => post.id === activeProjectId) ?? Posts[0] ?? null
-    );
-  }, [activeProjectId]);
+  const activeProject = useMemo(
+    () => Posts.find((post) => post.id === activeProjectId) ?? sortedPosts[0],
+    [activeProjectId],
+  );
 
+  // [] = só na montagem. Com [progress] rodava a cada render, porque
+  // useLoading() devolve um objeto novo sempre → ciclo reset/start/done.
   useEffect(() => {
     progress.start();
     return () => progress.reset();
-  }, [progress]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     progress.register("projects-initial-render");
     progress.done("projects-initial-render");
-  }, [progress]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
-    const loaded = progress.status === "Success";
-    setIsVisible(loaded);
-
+    setIsVisible(progress.status === "Success");
     return () => {
       document.body.style.overflow = "auto";
     };
   }, [progress.status]);
 
-  const isVideo = (src = "") => /\.(mp4|webm|ogg)$/i.test(src);
+  function selectProject(id) {
+    setActiveProjectId(id);
+    // No celular a lista fica acima do projeto: leva o leitor até ele
+    if (window.matchMedia("(max-width: 900px)").matches) {
+      mainRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
 
-  const sortedPosts = [...Posts].sort((a, b) => {
-    return new Date(b.created_at) - new Date(a.created_at);
-  });
+  if (!activeProject) return null;
 
   return (
     <LoaderWrapper progress={progress}>
       <Content className={isVisible ? "show" : "hide"}>
-        <Holder>
-          <section className="mainProject">
-            <header>
-              <h1>{activeProject?.title}</h1>
-              <span>{activeProject?.created_at?.toLocaleDateString()}</span>
-            </header>
+        <KintsugiBackdrop fade />
 
-            <div className="projectContent">
-              <div className="tagContainer">
-                {activeProject?.tags?.map((tag, index) => (
-                  <ProjectTagIcon key={index} tag={tag} />
-                ))}
-              </div>
+        <div className="page-body">
+          <SectionTitle numeral="参" kicker="Portfólio" title="Projetos">
+            Escolha um projeto na lista para ver os detalhes, a arquitetura e as
+            decisões técnicas.
+          </SectionTitle>
 
-              <div className="mediaContainer">
-                {isVideo(activeProject?.img) ? (
+          <Holder>
+            <article className="mainProject" ref={mainRef}>
+              {/* key: troca de projeto recria a mídia (vídeo recomeça + fade) */}
+              <div className="mediaContainer" key={activeProject.id}>
+                {isVideo(activeProject.img) ? (
                   <video
-                    className="videoContainer"
-                    src={activeProject?.img}
+                    src={activeProject.img}
                     autoPlay
                     loop
                     muted
@@ -69,47 +83,74 @@ export default function Projects({ progress }) {
                     disablePictureInPicture
                   />
                 ) : (
-                  <img
-                    className="imageContainer"
-                    src={activeProject?.img}
-                    alt={activeProject?.title}
-                  />
+                  <img src={activeProject.img} alt={activeProject.title} />
                 )}
               </div>
-              {activeProject.text.map((section) => (
-                <div key={section.id} className="description">
-                  <h4>{section.title}</h4>
-                  <p className="content">{section.content}</p>
+
+              <div className="body">
+                <header className="project-header">
+                  <div>
+                    <p className="date">{formatDate(activeProject.created_at)}</p>
+                    <h2>{activeProject.title}</h2>
+                  </div>
+
+                  {activeProject.link && (
+                    <a
+                      className="github"
+                      href={activeProject.link}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <i className="bi bi-github" /> Ver no GitHub
+                    </a>
+                  )}
+                </header>
+
+                <div className="tagContainer">
+                  {activeProject.tags?.map((tag) => (
+                    <ProjectTagIcon key={tag} tag={tag} />
+                  ))}
                 </div>
-              ))}
-            </div>
-          </section>
 
-          <aside className="sideMenu">
-            <h2>Projetos</h2>
-            <div className="side-wrapper">
-              <div className="projectList">
-                {sortedPosts.map((post) => (
-                  <button
-                    key={post.id}
-                    type="button"
-                    className={`projectItem ${post.id === activeProject?.id ? "active" : ""}`}
-                    onClick={() => setActiveProjectId(post.id)}
-                  >
-                    <div className="tittle-container">
-                      <h3>{post.title}</h3>
-                      <span>
-                        {new Date(post.created_at).toLocaleDateString("pt-BR")}
-                      </span>
-                    </div>
-
-                    <p>{post.textPreview}</p>
-                  </button>
-                ))}
+                <div className="sections">
+                  {activeProject.text?.map((section) => (
+                    <section key={section.title} className="description">
+                      <h3>{section.title}</h3>
+                      <p>{section.content}</p>
+                    </section>
+                  ))}
+                </div>
               </div>
-            </div>
-          </aside>
-        </Holder>
+            </article>
+
+            <aside className="sideMenu">
+              <h2 className="side-title">Todos os projetos</h2>
+              <ol className="projectList">
+                {sortedPosts.map((post, i) => (
+                  <li key={post.id}>
+                    <button
+                      type="button"
+                      className={`projectItem ${post.id === activeProject.id ? "active" : ""}`}
+                      aria-current={post.id === activeProject.id ? "true" : undefined}
+                      onClick={() => selectProject(post.id)}
+                    >
+                      <span className="num">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="info">
+                        <span className="item-title">{post.title}</span>
+                        <span className="item-date">
+                          {formatDate(post.created_at)}
+                        </span>
+                        <span className="item-preview">{post.textPreview}</span>
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          </Holder>
+        </div>
       </Content>
       <Footer />
     </LoaderWrapper>

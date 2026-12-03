@@ -6,21 +6,33 @@ export const StyledCards = styled.div`
 
 export const Articles = styled.section`
   position: relative;
-  border-radius: 12px;
-  background: ${({ theme }) => theme.colors.cardBackground};
-  border: 1px solid ${({ theme }) => theme.colors.cardBorder};
-  overflow: hidden;
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.3s ease;
   display: flex;
   flex-direction: column;
+  background: ${({ theme }) => theme.palette.ivory};
+  border: 1px solid ${({ theme }) => theme.palette.line};
+  border-radius: 4px;
+  overflow: hidden;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+
+  /* Fio de ouro no topo, como os cartões do Sobre */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 2;
+    background: ${({ theme }) => theme.colors.gradients.gold};
+  }
 
   &:hover {
-    border-color: ${({ theme }) => theme.colors.tealGlow};
-    box-shadow: ${({ theme }) => theme.colors.boxShadowTeal};
-    transform: translateY(-6px);
+    border-color: ${({ theme }) => theme.palette.gold}88;
+    box-shadow: 0 18px 36px rgba(10, 44, 96, 0.1);
+    transform: translateY(-5px);
   }
 
   .cards {
@@ -29,148 +41,145 @@ export const Articles = styled.section`
     height: 100%;
   }
 
-  .article-tittle {
-    padding: 16px 20px 8px;
-    h1 {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      line-height: 1.3;
-      font-weight: 700;
-      margin: 0;
-      letter-spacing: -0.01em;
-      color: ${({ theme }) => theme.colors.textColor};
-      text-transform: uppercase;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-  }
-
-  .tagContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 6px 20px 10px;
-    flex-wrap: wrap;
-    background: ${({ theme }) => theme.colors.primaryColor};
-  }
-
-  .tagIcon {
-    width: 22px;
-    height: 22px;
-    color: ${({ theme }) => theme.colors.textColor};
-    opacity: 0.85;
-    transition: opacity 0.2s ease;
-  }
-
-  .tagIcon:hover {
-    opacity: 1;
-  }
-
+  /* ---------- Mídia no topo ---------- */
   .mediaContainer {
+    order: -1; /* a mídia vem primeiro visualmente, sem mudar o JSX */
+    position: relative;
     aspect-ratio: 16 / 9;
     width: 100%;
     overflow: hidden;
-    position: relative;
-    border-top: 1px solid ${({ theme }) => theme.colors.cardBorder};
-    border-bottom: 1px solid ${({ theme }) => theme.colors.cardBorder};
+    background: ${({ theme }) => theme.palette.paperDeep};
+    border-bottom: 1px solid ${({ theme }) => theme.palette.line};
   }
 
   .mediaContainer img,
   .mediaContainer video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
+    cursor: pointer;
+    transition: transform 0.6s ease;
   }
 
   &:hover .mediaContainer img,
   &:hover .mediaContainer video {
-    transform: scale(1.03);
+    transform: scale(1.04);
   }
 
-  .mediaContainer .videoContainer,
-  .mediaContainer .imageContainer {
-    pointer-events: auto;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
+  /* ---------- Título, data e tags ---------- */
+  .article-tittle {
+    padding: 0.35rem 1.4rem 0;
   }
 
+  .article-tittle h1 {
+    margin: 0;
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-weight: 400;
+    font-size: clamp(1.15rem, 1.6vw, 1.3rem);
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    color: ${({ theme }) => theme.palette.navy};
+  }
+
+  /* Data logo abaixo da mídia (order -1, depois dela no DOM) */
   .postedContainer {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    background: ${({ theme }) => theme.colors.secundaryDarkColor};
-    border-top: 1px solid ${({ theme }) => theme.colors.cardBorder};
-    align-items: center;
-    justify-content: center;
+    order: -1;
+    padding: 1.2rem 1.4rem 0;
   }
 
   .posted {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 28px;
-    height: 28px;
-    color: ${({ theme }) => theme.colors.textMuted};
-    font-size: 14px;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.palette.goldDark};
   }
 
+  .tagContainer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem 0;
+  }
+
+  .tagIcon {
+    width: 20px;
+    height: 20px;
+    color: ${({ theme }) => theme.palette.navy};
+    opacity: 0.7;
+    transition:
+      opacity 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .tagIcon:hover {
+    opacity: 1;
+    color: ${({ theme }) => theme.palette.goldDark};
+  }
+
+  /* ---------- Texto ---------- */
   .article-content {
-    padding: 12px 20px;
-    font-size: 0.875rem;
-    color: ${({ theme }) => theme.colors.textMuted};
     flex: 1;
+    padding: 0.8rem 1.4rem 1.2rem;
+  }
+
+  .article-content p {
+    margin: 0;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.9rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: ${({ theme }) => theme.palette.ink};
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    line-height: 1.6;
   }
 
+  /* ---------- Ações ---------- */
   .buttonContainer {
     display: flex;
     align-items: stretch;
-    border-top: 1px solid ${({ theme }) => theme.colors.cardBorder};
     margin-top: auto;
+    border-top: 1px solid ${({ theme }) => theme.palette.line};
   }
 
-  .tab {
-    display: flex;
-    flex-direction: column;
+  .tab,
+  .buttn {
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 14px;
-    background: ${({ theme }) => theme.colors.menuLightColorOpt};
+    gap: 0.5rem;
+    padding: 0.95rem 1.2rem;
     border: 0;
-    color: ${({ theme }) => theme.colors.textMuted};
+    background: transparent;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
     transition:
-      background 0.2s ease,
-      color 0.2s ease;
-    font-size: 13px;
-    gap: 3px;
-    border-right: 1px solid ${({ theme }) => theme.colors.cardBorder};
+      background 0.25s ease,
+      color 0.25s ease;
   }
 
-  .tab:hover {
-    background: ${({ theme }) => theme.colors.menuLightColor};
-    color: ${({ theme }) => theme.colors.textColor};
+  .tab {
+    color: ${({ theme }) => theme.palette.navy};
+    border-right: 1px solid ${({ theme }) => theme.palette.line};
   }
 
   .tab i {
-    font-size: 14px;
+    font-size: 0.95rem;
   }
 
-  .tab .label {
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+  .tab:hover {
+    background: ${({ theme }) => theme.palette.navy};
+    color: ${({ theme }) => theme.palette.ivory};
   }
 
   .tab.tab-disabled {
@@ -178,30 +187,36 @@ export const Articles = styled.section`
     opacity: 0.4;
   }
 
+  .tab.tab-disabled:hover {
+    background: transparent;
+    color: ${({ theme }) => theme.palette.navy};
+  }
+
   .buttn {
     flex: 1;
-    font-weight: 600;
-    font-size: 0.875rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 20px;
-    background: transparent;
-    color: ${({ theme }) => theme.colors.textMuted};
-    cursor: pointer;
-    border: 0;
-    transition:
-      background 0.2s ease,
-      color 0.2s ease;
+    color: ${({ theme }) => theme.palette.goldDark};
+  }
+
+  .buttn::after {
+    content: "→";
+    font-size: 0.9rem;
+    letter-spacing: 0;
+    transition: transform 0.25s ease;
   }
 
   .buttn:hover {
-    background: ${({ theme }) => theme.colors.secundaryLightColor};
-    color: ${({ theme }) => theme.colors.textColor};
+    background: ${({ theme }) => theme.palette.gold}14;
   }
 
-  img,
-  video {
-    cursor: pointer;
+  .buttn:hover::after {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    .mediaContainer img,
+    .mediaContainer video {
+      transition: none;
+    }
   }
 `;

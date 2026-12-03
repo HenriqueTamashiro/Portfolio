@@ -8,223 +8,283 @@ export const Nav = styled.nav`
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 clamp(16px, 5vw, 60px);
+  gap: clamp(12px, 3vw, 40px);
+  padding: 0 clamp(16px, 4vw, 56px);
   z-index: 99;
-  backdrop-filter: blur(16px) saturate(180%);
-  background: rgba(8, 8, 15, 0.88);
-  border-bottom: 1px solid ${({ theme }) => theme.colors.primaryBorder};
+  background: rgba(250, 247, 239, 0.877);
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.35s ease,
+    box-shadow 0.35s ease;
 
-  .logo {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    min-width: 0;
-    height: 36px;
-    padding: 0 8px;
-    flex-shrink: 0;
-    color: ${({ theme }) => theme.colors.textMuted};
-    text-decoration: none;
-    border-radius: 6px;
-    transition:
-      color 0.2s ease,
-      background 0.2s ease;
-  }
-
-  .logo-icon {
-    width: auto;
-    height: 100%;
-    display: block;
-    opacity: 0.8;
-    transition:
-      opacity 0.2s ease,
-      filter 0.2s ease;
-  }
-
-  .logo.active {
-    color: ${({ theme }) => theme.colors.primaryGlow};
-    background: ${({ theme }) => theme.colors.menuLightColorOpt};
-  }
-
-  .logo.active .logo-icon {
-    opacity: 1;
-    filter: drop-shadow(0 0 14px ${({ theme }) => theme.colors.primaryGlow}33);
-  }
-
-  .logo.active::after {
+  /* Fio de ouro na base, mais forte no centro */
+  &::after {
     content: "";
     position: absolute;
-    bottom: -1px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    height: 2px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
     background: linear-gradient(
       90deg,
-      ${({ theme }) => theme.colors.primaryGlow},
-      ${({ theme }) => theme.colors.tealGlow}
+      transparent,
+      ${({ theme }) => theme.palette.gold}66 20%,
+      ${({ theme }) => theme.palette.gold}aa 50%,
+      ${({ theme }) => theme.palette.gold}66 80%,
+      transparent
     );
-    border-radius: 2px 2px 0 0;
+    opacity: 1;
+    transition: opacity 0.35s ease;
   }
 
-  .desktop-links {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    height: 100%;
+  &.scrolled {
+    background: rgba(250, 247, 239, 0.9);
+    box-shadow: 0 6px 24px rgba(10, 44, 96, 0.06);
+  }
+  &.scrolled::after {
+    opacity: 1;
   }
 
   a {
-    color: ${({ theme }) => theme.colors.textMuted};
-    border-radius: 6px;
     text-decoration: none;
-    font-weight: 500;
-    font-size: 16px;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.palette.blue};
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ---------- Marca ---------- */
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .brand img {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .brand:hover img {
+    transform: rotate(72deg); /* 1 pétala = 360° / 5 */
+  }
+
+  .brand span {
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-size: 0.95rem;
+    letter-spacing: 0.32em;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    color: ${({ theme }) => theme.palette.goldDark};
+  }
+
+  /* ---------- Links (Figma: serifa, caixa alta, azul-marinho) ---------- */
+  .desktop-links {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 36px;
-    padding: 0 16px;
-    transition:
-      color 0.2s ease,
-      background 0.2s ease;
+    gap: clamp(8px, 3vw, 52px);
+    flex: 1;
+    height: 100%;
+  }
+
+  .nav-link {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding: 0 4px;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.palette.navy};
+    transition: color 0.25s ease;
   }
 
-  a:hover {
-    color: ${({ theme }) => theme.colors.textColor};
-    background: ${({ theme }) => theme.colors.secundaryLightColor};
-  }
-
-  a.active {
-    color: ${({ theme }) => theme.colors.primaryGlow};
-    background: ${({ theme }) => theme.colors.menuLightColorOpt};
-  }
-
-  a.active::after {
+  /* Sublinhado dourado com losango central — aparece no hover e fica no ativo */
+  .nav-link::after,
+  .nav-link::before {
     content: "";
     position: absolute;
-    bottom: -1px;
     left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    height: 2px;
-    background: linear-gradient(
-      90deg,
-      ${({ theme }) => theme.colors.primaryGlow},
-      ${({ theme }) => theme.colors.tealGlow}
-    );
-    border-radius: 2px 2px 0 0;
+    pointer-events: none;
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.35s ease;
   }
 
+  .nav-link::after {
+    bottom: 14px;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      ${({ theme }) => theme.palette.gold} 15%,
+      ${({ theme }) => theme.palette.gold} 85%,
+      transparent
+    );
+    transform: translateX(-50%) scaleX(0);
+  }
+
+  .nav-link::before {
+    bottom: 11.5px;
+    width: 7px;
+    height: 7px;
+    background: ${({ theme }) => theme.palette.gold};
+    transform: translateX(-50%) rotate(45deg) scale(0);
+  }
+
+  .nav-link:hover {
+    color: ${({ theme }) => theme.palette.blue};
+  }
+  .nav-link:hover::after {
+    transform: translateX(-50%) scaleX(0.6);
+  }
+
+  .nav-link.active {
+    color: ${({ theme }) => theme.palette.blue};
+  }
+  .nav-link.active::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+  .nav-link.active::before {
+    transform: translateX(-50%) rotate(45deg) scale(1);
+  }
+
+  /* ---------- CTA "Vamos conversar" ---------- */
+  .cta {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5em 1.3em;
+    border: 1.5px solid ${({ theme }) => theme.palette.gold};
+    border-radius: 6px;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.palette.goldDark};
+    background: rgba(255, 253, 248, 0.6);
+    transition:
+      background 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .cta:hover,
+  .cta.active {
+    background: ${({ theme }) => theme.palette.gold};
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(192, 145, 58, 0.3);
+  }
+
+  /* ---------- Mobile ---------- */
   .menu-toggle {
     display: none;
-    width: 40px;
-    height: 40px;
-    border: 1px solid ${({ theme }) => theme.colors.primaryBorder};
+    margin-left: auto;
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid ${({ theme }) => theme.palette.gold}88;
     border-radius: 8px;
-    background: ${({ theme }) => theme.colors.secundaryLightColor};
+    background: rgba(255, 253, 248, 0.7);
     align-items: center;
     justify-content: center;
     flex-direction: column;
     gap: 5px;
     cursor: pointer;
-    transition: border-color 0.2s ease;
-  }
-
-  .menu-toggle:hover {
-    border-color: ${({ theme }) => theme.colors.primaryGlow};
   }
 
   .menu-toggle span {
     width: 18px;
-    height: 2px;
-    background: ${({ theme }) => theme.colors.textColor};
+    height: 1.5px;
+    background: ${({ theme }) => theme.palette.navy};
     transition: 220ms ease;
     transform-origin: center;
-    border-radius: 2px;
   }
 
   .menu-toggle.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+    transform: translateY(6.5px) rotate(45deg);
   }
   .menu-toggle.open span:nth-child(2) {
     opacity: 0;
   }
   .menu-toggle.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+    transform: translateY(-6.5px) rotate(-45deg);
   }
 
   .mobile-menu {
     display: none;
   }
 
-  @media (max-width: 768px) {
-    .logo {
-      height: 40px;
-      padding: 0 6px;
-    }
-
-    .desktop-links {
+  @media (max-width: 900px) {
+    .desktop-links,
+    > .cta {
       display: none;
     }
+
     .menu-toggle {
       display: inline-flex;
-      z-index: 2;
     }
+
     .mobile-menu {
       position: absolute;
-      top: 68px;
+      top: 72px;
       right: 16px;
-      width: min(240px, calc(100% - 32px));
+      width: min(260px, calc(100% - 32px));
       display: flex;
       flex-direction: column;
+      padding: 0.5rem;
+      gap: 0.25rem;
       max-height: 0;
       opacity: 0;
       overflow: hidden;
       pointer-events: none;
       border-radius: 12px;
-      backdrop-filter: blur(20px);
-      background: rgba(10, 10, 24, 0.97);
-      border: 1px solid ${({ theme }) => theme.colors.primaryBorder};
+      background: rgba(255, 253, 248, 0.97);
+      border: 1px solid ${({ theme }) => theme.palette.gold}55;
+      box-shadow: 0 16px 40px rgba(10, 44, 96, 0.14);
       transition:
-        max-height 240ms ease,
+        max-height 260ms ease,
         opacity 200ms ease;
     }
+
     .mobile-menu.open {
-      max-height: 300px;
+      max-height: 400px;
       opacity: 1;
       pointer-events: auto;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
     }
-    .mobile-menu a {
-      width: 100%;
+
+    /* No menu mobile, links maiores em Marcellus (como no projeto da Tatiana) */
+    .mobile-menu .nav-link {
       height: auto;
-      justify-content: flex-start;
-      padding: 14px 20px;
-      border-radius: 0;
-      font-size: 15px;
-      transition:
-        background 200ms ease,
-        color 200ms ease;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-family: ${({ theme }) => theme.fonts.display};
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
     }
-    .mobile-menu a:not(:last-child) {
-      border-bottom: 1px solid ${({ theme }) => theme.colors.primaryBorder};
-    }
-    .mobile-menu a:hover,
-    .mobile-menu a:active {
-      background: ${({ theme }) => theme.colors.secundaryLightColor};
-      color: ${({ theme }) => theme.colors.textColor};
-    }
-    .mobile-menu a.active {
-      color: ${({ theme }) => theme.colors.primaryGlow};
-    }
-    .mobile-menu a.active::after {
+
+    .mobile-menu .nav-link::after,
+    .mobile-menu .nav-link::before {
       display: none;
+    }
+
+    .mobile-menu .nav-link.active {
+      background: ${({ theme }) => theme.colors.menuLightColorOpt};
+    }
+
+    .mobile-menu .cta {
+      justify-content: center;
+      margin-top: 0.4rem;
     }
   }
 `;

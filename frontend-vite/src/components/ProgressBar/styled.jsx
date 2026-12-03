@@ -22,7 +22,7 @@ export const WindowLayout = styled.div`
   .progress-bckgr {
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.1);
+    background: transparent;
   }
 
   .progress-bar {

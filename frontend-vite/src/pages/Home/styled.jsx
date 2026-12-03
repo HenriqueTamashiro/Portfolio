@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Container = styled.div`
   min-height: 100vh;
-  padding-top: 64px;
+  /* o Hero já desconta a altura do header (64px) por dentro */
 `;
 
 export const Holder = styled.div`
@@ -81,51 +81,56 @@ export const SubSector = styled.div`
 `;
 
 export const Content = styled.div`
-  width: min(1200px, 90vw);
+  width: min(1150px, 90vw);
   margin: 0 auto;
-  padding: 2rem 0 4rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 1.75rem);
 `;
 
-export const SectionHeader = styled.div`
-  width: min(1200px, 90vw);
-  margin: 0 auto;
-  padding: 3rem 0 1.5rem;
+/* Seção "Projetos recentes": título + cards + link para a página completa */
+export const ProjectsSection = styled.section`
+  position: relative;
+  padding: clamp(4rem, 9vw, 6rem) 0 clamp(2rem, 5vw, 3rem);
 
-  .contentTittle {
-    text-transform: uppercase;
-    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: ${({ theme }) => theme.colors.textColor};
+  .more {
     display: flex;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-
-    h5 {
-      font-size: clamp(0.85rem, 1.5vw, 1rem);
-      font-weight: 400;
-      color: ${({ theme }) => theme.colors.textMuted};
-      margin: 0;
-      padding: 4px 12px;
-      border: 1px solid ${({ theme }) => theme.colors.primaryBorder};
-      border-radius: 20px;
-      background: ${({ theme }) => theme.colors.secundaryLightColor};
-    }
+    justify-content: center;
+    margin-top: clamp(2.25rem, 5vw, 3rem);
   }
 
-  .divider {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      ${({ theme }) => theme.colors.primaryBorder},
-      transparent
-    );
-    min-width: 40px;
-    max-width: 200px;
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.05em 2em;
+    border: 1px solid ${({ theme }) => theme.palette.gold};
+    border-radius: 4px;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: ${({ theme }) => theme.palette.goldDark};
+    background: rgba(255, 253, 248, 0.7);
+    transition:
+      background 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .more-link::after {
+    content: "→";
+    letter-spacing: 0;
+    transition: transform 0.3s ease;
+  }
+
+  .more-link:hover {
+    background: ${({ theme }) => theme.palette.gold};
+    color: ${({ theme }) => theme.palette.ivory};
+  }
+
+  .more-link:hover::after {
+    transform: translateX(4px);
   }
 `;

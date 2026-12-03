@@ -1,7 +1,14 @@
 import { WindowLayout } from "./styled";
 import { Posts } from "../../Placeholder/data2.jsx";
 import { useEffect } from "react";
+import fuji from "../../assets/imgs/kintsugi/fuji.webp";
+import wavePair from "../../assets/imgs/kintsugi/wave-pair.webp";
+import ornament from "../../assets/imgs/kintsugi/ornament.webp";
 
+/*
+ * Sobre (layout do Figma): retrato no círculo de ouro, Fuji e ondas na base,
+ * ornamento, nome e apresentação centralizados; as áreas de atuação vêm abaixo.
+ */
 export default function Window({ img, progress }) {
   useEffect(() => {
     progress.register("post-about-render", "post-about-image");
@@ -9,45 +16,44 @@ export default function Window({ img, progress }) {
     requestAnimationFrame(() => {
       progress.done("post-about-render");
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
   return (
     <WindowLayout>
       <article className="post-about">
-        <div className="img-holder">
-          <span className="bgPicture">
-            <img
-              src={img}
-              alt="IMAGEM"
-              onLoad={() => progress.done("post-about-image")}
-              onError={() => progress.done("post-about-image")}
-            />
-          </span>
-        </div>
-        <div className="about-container">
-          {/* <div className="corner corner-top-left"></div>
-            <div className="corner corner-top-right"></div>
-            <div className="corner corner-bottom-left"></div>
-            <div className="corner corner-bottom-right"></div> */}
-          <div className="posts-wrapper">
-            <div className="content-container">
-              <div className="presentation">
-                Meu nome é Henrique Tamashiro, sou desenvolvedor FullStack com
-                experiência em frontend e backend, trabalhando principalmente
-                com JavaScript e TypeScript.
-              </div>
-              {Posts.map((post) => (
-                <div className="content">
-                  <div className="title-row">
-                    <div className="corner corner-top-left" />
-                    {post.tittle}
-                    <div className="corner corner-bottom-right" />
-                  </div>
-                  <p>{post.text}</p>
-                </div>
-              ))}
+        <figure className="portrait">
+          <div className="ring">
+            <div className="disc">
+              <img
+                src={img}
+                alt="Henrique Tamashiro"
+                onLoad={() => progress.done("post-about-image")}
+                onError={() => progress.done("post-about-image")}
+              />
             </div>
           </div>
-        </div>
+          <img className="fuji" src={fuji} alt="" draggable="false" />
+          <img className="waves" src={wavePair} alt="" draggable="false" />
+        </figure>
+
+        <img className="ornament" src={ornament} alt="" aria-hidden="true" />
+        <h1 className="name">Henrique Tamashiro</h1>
+
+        <p className="presentation">
+          Meu nome é Henrique Tamashiro, sou Forward Deployed Engineer com
+          experiência em frontend e backend, trabalhando principalmente com
+          JavaScript e TypeScript.
+        </p>
+
+        <ul className="areas">
+          {Posts.map((post) => (
+            <li className="area" key={post.id}>
+              <h2>{post.tittle}</h2>
+              <p>{post.text.trim()}</p>
+            </li>
+          ))}
+        </ul>
       </article>
     </WindowLayout>
   );

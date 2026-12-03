@@ -2,7 +2,8 @@ import { Content } from "./styled";
 import LoaderWrapper from "../../components/LoaderWrapper";
 import Window from "../../components/Window/index";
 
-import profilePict from "../../assets/imgs/profilePict.png";
+import profilePict from "../../assets/imgs/kintsugi/profile.webp";
+import KintsugiBackdrop from "../../components/KintsugiBackdrop";
 import Footer from "../../components/Footer";
 import { useEffect, useState } from "react";
 
@@ -30,6 +31,7 @@ export default function About({ progress }) {
   return (
     <LoaderWrapper progress={progress}>
       <Content className={visibility ? "show" : "hide"}>
+        <KintsugiBackdrop />
         <Window img={profilePict} progress={progress} />
       </Content>
       <Footer />

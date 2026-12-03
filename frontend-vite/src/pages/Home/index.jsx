@@ -6,18 +6,9 @@ import Footer from "../../components/Footer";
 import LoaderWrapper from "../../components/LoaderWrapper/index";
 import Timeline from "../../components/Timeline/index";
 import TechGrid from "../../components/TechGrid/index";
-import { useInView } from "../../hooks/useInView";
-import {
-  Container,
-  SubSector,
-  SectorStyled,
-  HolderContent,
-  Holder,
-  Content,
-  SectionView,
-  SectionHeader,
-} from "./styled";
-import profilePict from "../../assets/imgs/profilePict.png";
+import SectionTitle from "../../components/SectionTitle";
+import WaveLink from "../../components/WaveTransition/WaveLink";
+import { Container, Content, ProjectsSection } from "./styled";
 
 export default function Home({ progress }) {
   const [focus, setFocus] = useState(false);
@@ -25,7 +16,6 @@ export default function Home({ progress }) {
   const [cardId, setCardid] = useState(null);
   const [visibility, setVisibility] = useState(false);
   const cardRef = useRef({});
-  const [visible, setVisible] = useInView();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -55,10 +45,6 @@ export default function Home({ progress }) {
   useEffect(() => {
     progress.start();
     return () => progress.reset();
-  }, []);
-
-  useEffect(() => {
-    progress.register("picHome-profile");
   }, []);
 
   useEffect(() => {
@@ -93,35 +79,19 @@ export default function Home({ progress }) {
         />
 
         {/* HERO */}
-        <section className="hiddenSection" ref={visible} $animate={setVisible}>
-          <Holder>
-            <HolderContent>
-              <Hero />
-            </HolderContent>
-            <HolderContent>
-              <div className="divPicture" id="profile">
-                <img
-                  src={profilePict}
-                  className="profilePicture"
-                  onLoad={() => progress.done("picHome-profile")}
-                  onError={() => progress.done("picHome-profile")}
-                />
-              </div>
-            </HolderContent>
-          </Holder>
+        <section className="hiddenSection">
+          <Hero progress={progress} />
+        </section>
+
+        {/* STACK + TRAJETÓRIA */}
+        <section className="hiddenSection">
           <TechGrid />
-          <Timeline progress={progress} />
+          <Timeline />
         </section>
 
         {/* PROJETOS */}
-        <section className="hiddenSection">
-          <SectionHeader>
-            <div className="contentTittle timeline-item">
-              Projetos
-              <div className="divider" />
-              <h5>Recentes</h5>
-            </div>
-          </SectionHeader>
+        <ProjectsSection className="hiddenSection">
+          <SectionTitle numeral="参" kicker="Portfólio" title="Projetos recentes" />
           <Content>
             <Cards
               setContent={setContent}
@@ -131,7 +101,12 @@ export default function Home({ progress }) {
               progress={progress}
             />
           </Content>
-        </section>
+          <div className="more">
+            <WaveLink to="/projects" className="more-link">
+              Ver todos os projetos
+            </WaveLink>
+          </div>
+        </ProjectsSection>
 
         {/* FOOTER */}
         <section className="hiddenSection">

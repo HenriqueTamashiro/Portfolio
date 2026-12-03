@@ -3,9 +3,7 @@ import styled from "styled-components";
 export const Content = styled.div`
   position: relative;
   overflow-x: hidden;
-  display: grid;
-  justify-content: center;
-  color: #fff;
+  color: ${({ theme }) => theme.colors.textColor};
   padding-top: 64px;
   min-height: 100vh;
 

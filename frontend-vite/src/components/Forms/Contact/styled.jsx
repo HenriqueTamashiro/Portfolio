@@ -1,135 +1,125 @@
 import styled from "styled-components";
 
 export const WindowLayout = styled.div`
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  justify-items: center;
   width: 100%;
-  padding: clamp(1rem, 3vw, 2rem);
-  color: ${({ theme }) => theme.colors.textColor};
-
-  input {
-    background: ${({ theme }) => theme.colors.inputBackground};
-    border: 1px solid ${({ theme }) => theme.colors.primaryBorder};
-    border-radius: 8px;
-    width: 100%;
-    padding: clamp(8px, 1.5vw, 14px) clamp(10px, 2vw, 16px);
-    font-size: clamp(0.85rem, 1.2vw, 1rem);
-    color: ${({ theme }) => theme.colors.textColor};
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    font-family: inherit;
-  }
-
-  input:focus {
-    border-color: ${({ theme }) => theme.colors.primaryGlow};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.primaryGlow}22;
-    outline: none;
-  }
-
-  input::placeholder {
-    color: ${({ theme }) => theme.colors.textMuted};
-  }
+  color: ${({ theme }) => theme.palette.navy};
 
   form {
     display: flex;
     flex-direction: column;
-    gap: clamp(0.8rem, 2vw, 1.2rem);
-    width: 100%;
+    gap: 1.3rem;
+  }
+
+  /* Dois campos lado a lado (Nome | Sobrenome, E-mail | Telefone) */
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3rem;
   }
 
   label {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-  }
-
-  button {
-    align-self: flex-end;
-    padding: clamp(10px, 1.5vw, 14px) clamp(20px, 3vw, 32px);
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: clamp(0.85rem, 1.2vw, 1rem);
-    background: linear-gradient(135deg, ${({ theme }) => theme.colors.menuLightColor}, #1a4a8a);
-    color: #fff;
-    border: 1px solid ${({ theme }) => theme.colors.borderAccent};
-    cursor: pointer;
-    transition: all 0.25s ease;
-    margin-top: 0.5rem;
-  }
-
-  button:hover {
-    background: linear-gradient(135deg, #1a4a8a, ${({ theme }) => theme.colors.primaryGlow});
-    box-shadow: 0 0 20px ${({ theme }) => theme.colors.boxShadowLightColor};
-    transform: translateY(-2px);
-  }
-
-  button:active {
-    transform: translateY(0);
+    gap: 0.45rem;
   }
 
   .text-label {
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.palette.goldDark};
+  }
+
+  /* Campos em papel, com linha de ouro ao focar */
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: ${({ theme }) => theme.palette.navy};
+    background: ${({ theme }) => theme.palette.paper};
+    border: 1px solid ${({ theme }) => theme.palette.line};
+    border-bottom: 1px solid ${({ theme }) => theme.palette.gold}88;
+    border-radius: 3px;
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      background 0.25s ease;
+  }
+
+  textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: ${({ theme }) => theme.palette.ink};
+    opacity: 0.6;
+  }
+
+  input:focus,
+  textarea:focus {
+    outline: none;
+    background: ${({ theme }) => theme.palette.ivory};
+    border-color: ${({ theme }) => theme.palette.gold};
+    box-shadow: 0 0 0 3px ${({ theme }) => theme.palette.gold}26;
+  }
+
+  /* Botão sólido azul-marinho, como o "Ver projetos" do Hero */
+  button {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1.05em 2em;
+    border: 1px solid ${({ theme }) => theme.palette.navy};
+    border-radius: 4px;
+    font-family: ${({ theme }) => theme.fonts.sans};
     font-size: 0.75rem;
     font-weight: 600;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: ${({ theme }) => theme.colors.textMuted};
-    pointer-events: none;
+    color: ${({ theme }) => theme.palette.ivory};
+    background: ${({ theme }) => theme.palette.navy};
+    cursor: pointer;
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
   }
 
-  .input-message {
-    background: ${({ theme }) => theme.colors.inputBackground};
-    border: 1px solid ${({ theme }) => theme.colors.primaryBorder};
-    border-radius: 8px;
-    width: 100%;
-    height: clamp(120px, 25vh, 180px);
-    padding: clamp(8px, 1.5vw, 14px) clamp(10px, 2vw, 16px);
-    resize: vertical;
-    overflow-y: auto;
-    font-size: 0.9rem;
-    color: ${({ theme }) => theme.colors.textColor};
-    font-family: inherit;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  button::after {
+    content: "→";
+    letter-spacing: 0;
+    transition: transform 0.3s ease;
   }
 
-  .input-message:focus {
-    border-color: ${({ theme }) => theme.colors.primaryGlow};
-    box-shadow: 0 0 0 3px ${({ theme }) => theme.colors.primaryGlow}22;
-    outline: none;
+  button:hover {
+    background: ${({ theme }) => theme.palette.indigo};
   }
 
-  .input-message::placeholder {
-    color: ${({ theme }) => theme.colors.textMuted};
+  button:hover::after {
+    transform: translateX(4px);
   }
 
-  .form-wrapper {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: clamp(0.8rem, 2vw, 1.2rem);
+  button:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.palette.gold};
+    outline-offset: 3px;
   }
 
-  @media (max-width: 768px) {
-    padding: clamp(0.8rem, 2vw, 1.5rem);
-
-    button {
-      align-self: center;
-      width: 100%;
-      max-width: 200px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    padding: 1rem 0.8rem;
-
-    form {
-      gap: 1rem;
+  @media (max-width: 600px) {
+    .row {
+      grid-template-columns: 1fr;
     }
 
     button {
-      width: 100%;
-      padding: 12px 16px;
-      font-size: 0.9rem;
+      align-self: stretch;
+      justify-content: center;
     }
   }
 `;

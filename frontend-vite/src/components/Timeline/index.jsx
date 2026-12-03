@@ -1,32 +1,55 @@
-import { Content, Holder, SectionView } from "./styled";
-import { useEffect, useState } from "react";
-import { useInView } from "../../hooks/useInView";
+import { useEffect } from "react";
+import SectionTitle from "../SectionTitle";
+import waveSmall from "../../assets/imgs/kintsugi/wave-small.webp";
+import waveCurl from "../../assets/imgs/kintsugi/wave-curl.webp";
+import { Content } from "./styled";
 
-export default function Timeline({ progress }) {
-  const [, setVisibility] = useState(false);
-  const [visible, setVisible] = useInView();
+const principles = [
+  {
+    title: "Design responsivo",
+    text: "Design responsivo e mobile-first, com foco em usabilidade, adaptação progressiva de layout e componentes reutilizáveis em React.",
+  },
+  {
+    title: "Padrões de arquitetura",
+    text: "Aplicação de padrões arquiteturais consolidados como Client-Server, REST e MVC, com separação de responsabilidades e código escalável.",
+  },
+  {
+    title: "Otimização",
+    text: "Aplicações otimizadas com foco em performance, controle de carregamento, renderização eficiente e melhor experiência do usuário.",
+  },
+  {
+    title: "Infraestrutura",
+    text: "Infraestrutura com Nginx como servidor e reverse proxy, aplicações Node.js em ambiente Linux e deploy em cloud.",
+  },
+];
 
+/*
+ * Rachadura vertical: um caminho em zigue-zague esticado na altura da lista.
+ * `preserveAspectRatio="none"` estica o desenho; `vector-effect` mantém a
+ * espessura do traço igual mesmo esticado.
+ */
+const CRACK =
+  "M10 0 L12 60 L8 130 L13 210 L9 290 L11 360 L6 440 L12 520 L10 600 L14 680 L8 760 L11 840 L9 920 L10 1000";
+
+export default function Timeline() {
+  // Revela cada etapa quando entra na tela, uma depois da outra
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = Number(entry.target.dataset.index) || 0;
-
-            setTimeout(() => {
-              entry.target.classList.add("showSection");
-              entry.target.classList.remove("hiddenSection");
-            }, index * 100);
-
-            observer.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          const index = Number(entry.target.dataset.index) || 0;
+          setTimeout(() => {
+            entry.target.classList.add("showSection");
+            entry.target.classList.remove("hiddenSection");
+          }, index * 120);
+          observer.unobserve(entry.target);
         });
       },
-      { threshold: 1, rootMargin: "0px 0px -1% 0px" },
+      { threshold: 0.35 },
     );
 
-    const items = document.querySelectorAll(".timeline-item");
-    items.forEach((item, index) => {
+    document.querySelectorAll(".principle").forEach((item, index) => {
       item.dataset.index = index;
       observer.observe(item);
     });
@@ -34,55 +57,72 @@ export default function Timeline({ progress }) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (progress.status === "Success") {
-      setVisibility(true);
-    } else {
-      setVisibility(false);
-    }
-  }, [progress.status]);
-
   return (
     <Content>
-      <SectionView ref={visible} $animate={setVisible}>
-        <Holder>
-          <div className="post-wrapper">
-            <div className="section-wrapper">
-              <div className="Item hiddenSection timeline-item">
-                <h1>DESIGN RESPONSÍVEL</h1>
-                <p>
-                  Design responsivo e mobile-first, com foco em usabilidade,
-                  adaptação progressiva de layout e componentes reutilizáveis em
-                  React.
-                </p>
-              </div>
-              <div className="Item hiddenSection timeline-item">
-                <h1>PADRÕES DE ARQUITETURA</h1>
-                <p>
-                  Aplicação de padrões arquiteturais consolidados como
-                  Client-Server, REST e MVC, com separação de responsabilidades
-                  e código escalável.
-                </p>
-              </div>
-              <div className="Item hiddenSection timeline-item">
-                <h1>OTIMIZADO</h1>
-                <p>
-                  Aplicações otimizadas com foco em performance, controle de
-                  carregamento, renderização eficiente e melhor experiência do
-                  usuário.
-                </p>
-              </div>
-              <div className="Item hiddenSection timeline-item">
-                <h1>INFRAESTRUTURA</h1>
-                <p>
-                  Infraestrutura com Nginx como servidor e reverse proxy,
-                  aplicações Node.js em ambiente Linux e deploy em cloud.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Holder>
-      </SectionView>
+      <img
+        className="deco deco-left"
+        src={waveSmall}
+        alt=""
+        aria-hidden="true"
+      />
+      <img
+        className="deco deco-right"
+        src={waveCurl}
+        alt=""
+        aria-hidden="true"
+      />
+
+      <SectionTitle numeral="弐" kicker="Como eu trabalho" title="Princípios" />
+
+      <div className="principles">
+        <svg
+          className="crack"
+          viewBox="0 0 20 1000"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="tl-gold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#dcb363" stopOpacity="0" />
+              <stop offset="0.08" stopColor="#c0913a" />
+              <stop offset="0.5" stopColor="#dcb363" />
+              <stop offset="0.92" stopColor="#8f6624" />
+              <stop offset="1" stopColor="#8f6624" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path
+            d={CRACK}
+            stroke="url(#tl-gold)"
+            strokeWidth="2.5"
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d={CRACK}
+            stroke="#f3dc9e"
+            strokeWidth="0.8"
+            fill="none"
+            vectorEffect="non-scaling-stroke"
+            opacity="0.7"
+          />
+        </svg>
+
+        <ol className="steps">
+          {principles.map((item, i) => (
+            <li
+              key={item.title}
+              className={`principle hiddenSection ${i % 2 ? "right" : "left"}`}
+            >
+              <span className="node" aria-hidden="true" />
+              <article className="card">
+                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
     </Content>
   );
 }

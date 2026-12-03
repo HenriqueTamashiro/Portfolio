@@ -24,25 +24,37 @@ export default function FocusWindow({ onOff, post, onClose }) {
     }
   }, [onOff]);
 
+  // Esc fecha o modal
+  useEffect(() => {
+    if (!onOff) return undefined;
+    const onKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onOff, onClose]);
+
   if (!onOff) return null;
 
   return (
     <Focus ref={windowRef}>
+      {/* Clique no fundo fecha; clique dentro do artigo não (stopPropagation) */}
       <div className="overlay" onClick={onClose}>
         <div className={load ? "article-active" : "article"}>
-          <FocusArticle>
-            <button onClick={onClose}>
-              <i class="bi bi-x-lg" />
+          <FocusArticle
+            role="dialog"
+            aria-modal="true"
+            aria-label={post.title}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="close"
+              onClick={onClose}
+              aria-label="Fechar"
+            >
+              <i className="bi bi-x-lg" />
             </button>
-            <div className="article-tittle">
-              <h1>{post.title}</h1>
-            </div>
-            <div className="tagContainer">
-              {post.tags.map((tag, i) => (
-                <ProjectTagIcon key={i} tag={tag} />
-              ))}
-            </div>
-            <div className="content">
+
+            <div className="media">
               {/\.(mp4|webm|ogg)$/i.test(post.img) ? (
                 <ReactPlayer
                   autoPlay={false}
@@ -56,18 +68,28 @@ export default function FocusWindow({ onOff, post, onClose }) {
                 <img src={post.img} alt={post.title} />
               )}
             </div>
-            <div className="postedContainer">
-              <div className="posted" alt="Data">
-                {post.created_at?.toLocaleDateString()}
+
+            <div className="body">
+              <p className="date">
+                {post.created_at?.toLocaleDateString("pt-BR")}
+              </p>
+              <h2>{post.title}</h2>
+
+              <div className="tagContainer">
+                {post.tags.map((tag) => (
+                  <ProjectTagIcon key={tag} tag={tag} />
+                ))}
+              </div>
+
+              <div className="sections">
+                {post.text.map((nest) => (
+                  <section key={nest.title} className="description">
+                    <h3>{nest.title}</h3>
+                    <p>{nest.content}</p>
+                  </section>
+                ))}
               </div>
             </div>
-
-            {post.text.map((nest) => (
-              <div key={nest.id} className="description">
-                <h4>{nest.title}</h4>
-                <p className="contents">{nest.content}</p>
-              </div>
-            ))}
           </FocusArticle>
         </div>
       </div>

@@ -1,152 +1,183 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const swell = keyframes`
+  0%   { transform: translate3d(-50%, 0, 0) rotate(0deg); }
+  100% { transform: translate3d(calc(-50% + 4px), -5px, 0) rotate(0.6deg); }
+`;
 
 export const Container = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1px 1.5fr;
-  grid-template-rows: auto;
-  gap: 2rem;
-  margin: 0 auto;
-  padding: 120px clamp(16px, 5vw, 60px) 4rem;
-  justify-items: center;
-  align-items: start;
-  width: min(1100px, 92vw);
-  height: auto;
+  position: relative;
+  isolation: isolate;
+  color: ${({ theme }) => theme.palette.navy};
 
-  .icons-contact {
-    display: flex;
-    flex-direction: column;
-    justify-items: start;
-    align-items: flex-start;
-    gap: 5rem;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-
-    h1 {
-      font-size: clamp(1.1rem, 2vw, 1.4rem);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: ${({ theme }) => theme.colors.primaryGlow};
-      margin: 0 0 0.5rem 0;
-    }
-
-    p {
-      font-size: clamp(1rem, 1.8vw, 1.3rem);
-      font-weight: 500;
-      color: ${({ theme }) => theme.colors.textColor};
-      margin: 0;
-    }
+  .page-body {
+    position: relative;
+    z-index: 1;
+    width: min(1100px, 92vw);
+    margin: 0 auto;
+    padding: calc(64px + clamp(3rem, 7vw, 5rem)) 0 clamp(2rem, 5vw, 3rem);
   }
 
-  .contact-item {
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+
+  /* ---------- Canais de contato ---------- */
+  .channels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .channel {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
-    width: 100%;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background: ${({ theme }) => theme.palette.ivory}e6;
+    border: 1px solid ${({ theme }) => theme.palette.line};
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+    transition:
+      border-color 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
   }
 
-  .icon {
+  .channel:hover {
+    border-color: ${({ theme }) => theme.palette.gold}88;
+    transform: translateX(4px);
+    box-shadow: 0 10px 24px rgba(10, 44, 96, 0.07);
+  }
+
+  /* Mesmo medalhão das Tecnologias */
+  .medallion {
+    display: grid;
+    place-items: center;
     flex-shrink: 0;
-    display: flex;
-    width: clamp(80px, 12vw, 120px);
-    height: clamp(80px, 12vw, 120px);
-    justify-content: center;
-    align-items: center;
-    border-radius: 12px;
-    background: ${({ theme }) => theme.colors.secundaryLightColor};
-    border: 1px solid ${({ theme }) => theme.colors.primaryBorder};
-    transition: all 0.3s ease;
-
-    i {
-      font-size: clamp(2.2rem, 3.5vw, 3rem);
-      color: ${({ theme }) => theme.colors.textColor};
-    }
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid ${({ theme }) => theme.palette.gold}99;
+    box-shadow:
+      inset 0 0 0 3px ${({ theme }) => theme.palette.ivory},
+      inset 0 0 0 4px ${({ theme }) => theme.palette.gold}40;
+    background: radial-gradient(
+      circle at 50% 35%,
+      #ffffff 0%,
+      ${({ theme }) => theme.palette.paperDeep} 100%
+    );
+    color: ${({ theme }) => theme.palette.navy};
+    font-size: 1.25rem;
+    transition: color 0.3s ease;
   }
 
-  .icon:hover {
-    border-color: ${({ theme }) => theme.colors.primaryGlow};
-    background: ${({ theme }) => theme.colors.menuLightColorOpt};
-    box-shadow: 0 0 20px ${({ theme }) => theme.colors.primaryGlow}22;
-    transform: translateY(-4px);
+  .channel:hover .medallion {
+    color: ${({ theme }) => theme.palette.goldDark};
   }
 
-  .text-box {
-    width: 100%;
+  .channel-text {
+    display: grid;
+    gap: 0.2rem;
     min-width: 0;
   }
 
-  .gap-contact {
-    position: relative;
-    width: 1px;
-    height: 100%;
-    min-height: 200px;
-    background: linear-gradient(
-      180deg,
-      transparent,
-      ${({ theme }) => theme.colors.primaryBorder} 20%,
-      ${({ theme }) => theme.colors.primaryBorder} 80%,
-      transparent
-    );
+  .channel-label {
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.palette.goldDark};
   }
 
-  .form-contact {
+  .channel-value {
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-size: 1.05rem;
+    color: ${({ theme }) => theme.palette.navy};
+    overflow-wrap: anywhere;
+  }
+
+  /* Fuji entre as ondas, abaixo dos canais */
+  .scene {
     position: relative;
-    align-items: center;
-    justify-items: center;
-    border-radius: 12px;
+    height: clamp(150px, 18vw, 210px);
+    margin-top: 1.5rem;
+  }
+
+  .scene img {
+    position: absolute;
+    left: 50%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .scene .fuji {
+    width: 58%;
+    bottom: 32%;
+    transform: translateX(-50%);
+    opacity: 0.85;
+  }
+
+  .scene .waves {
     width: 100%;
-    background: ${({ theme }) => theme.colors.cardBackground};
-    border: 1px solid ${({ theme }) => theme.colors.cardBorder};
+    bottom: 0;
+    transform-origin: 50% 100%;
+    animation: ${swell} 3.2s ease-in-out infinite alternate;
   }
 
-  @media (max-width: 1100px) {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    gap: 1.5rem;
+  /* ---------- Cartão do formulário ---------- */
+  .form-card {
+    position: relative;
+    padding: clamp(1.5rem, 3.5vw, 2.4rem);
+    background: ${({ theme }) => theme.palette.ivory};
+    border: 1px solid ${({ theme }) => theme.palette.line};
+    border-radius: 4px;
+    box-shadow: 0 18px 40px rgba(10, 44, 96, 0.06);
+  }
 
-    .icons-contact {
-      flex-direction: column;
-      gap: 2rem;
+  .form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: ${({ theme }) => theme.colors.gradients.gold};
+  }
+
+  .form-card h2 {
+    margin: 0 0 1.4rem;
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-weight: 400;
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    letter-spacing: 0.04em;
+    color: ${({ theme }) => theme.palette.navy};
+  }
+
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr;
     }
 
-    .contact-item {
-      align-items: center;
-    }
-
-    .gap-contact {
-      width: 100%;
-      height: 1px;
-      min-height: unset;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        ${({ theme }) => theme.colors.primaryBorder} 20%,
-        ${({ theme }) => theme.colors.primaryBorder} 80%,
-        transparent
-      );
+    .scene {
+      display: none; /* no celular, o formulário vem logo depois dos canais */
     }
   }
 
-  @media (max-width: 600px) {
-    .contact-item {
-      gap: 1rem;
-      align-items: flex-start;
+  @media (prefers-reduced-motion: reduce) {
+    .scene .waves {
+      animation: none;
     }
-
-    .icon {
-      width: clamp(64px, 20vw, 88px);
-      height: clamp(64px, 20vw, 88px);
-
-      i {
-        font-size: clamp(1.8rem, 6vw, 2.4rem);
-      }
-    }
-
-    .text-box h1,
-    .text-box p {
-      overflow-wrap: anywhere;
-      word-break: break-word;
+    .channel {
+      transition: none;
     }
   }
 `;

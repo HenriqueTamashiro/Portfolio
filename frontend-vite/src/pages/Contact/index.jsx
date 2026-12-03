@@ -2,7 +2,40 @@ import { useEffect, useState } from "react";
 import LoaderWrapper from "../../components/LoaderWrapper";
 import ContactForm from "../../components/Forms/Contact";
 import Footer from "../../components/Footer";
+import KintsugiBackdrop from "../../components/KintsugiBackdrop";
+import SectionTitle from "../../components/SectionTitle";
+import fuji from "../../assets/imgs/kintsugi/fuji.webp";
+import wavePair from "../../assets/imgs/kintsugi/wave-pair.webp";
 import { Container } from "./styled";
+
+const channels = [
+  {
+    label: "Telefone",
+    value: "(11) 98485-4733",
+    href: "tel:+5511984854733",
+    icon: "bi-telephone",
+  },
+  {
+    label: "E-mail",
+    value: "tamashirodev@outlook.com",
+    href: "mailto:tamashirodev@outlook.com",
+    icon: "bi-envelope-at",
+  },
+  {
+    label: "LinkedIn",
+    value: "in/henrique-tamashiro",
+    href: "https://www.linkedin.com/in/henrique-tamashiro/",
+    icon: "bi-linkedin",
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "HenriqueTamashiro",
+    href: "https://github.com/HenriqueTamashiro",
+    icon: "bi-github",
+    external: true,
+  },
+];
 
 export default function Contact({ progress }) {
   const [visibility, setVisibility] = useState(false);
@@ -10,6 +43,7 @@ export default function Contact({ progress }) {
   useEffect(() => {
     progress.start();
     return () => progress.reset();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -19,20 +53,13 @@ export default function Contact({ progress }) {
       progress.done("icons-div");
       progress.done("form-div");
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    if (progress.status === "Success") {
-      setVisibility(true);
-    } else {
-      setVisibility(false);
-    }
-
-    if (progress.status !== "Success") {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    setVisibility(progress.status === "Success");
+    document.body.style.overflow =
+      progress.status === "Success" ? "auto" : "hidden";
 
     return () => {
       // garante limpeza ao sair da página
@@ -43,29 +70,48 @@ export default function Contact({ progress }) {
   return (
     <LoaderWrapper progress={progress}>
       <Container className={visibility ? "show" : "hide"}>
-        <div className="icons-contact ">
-          <div className="contact-item">
-            <div className="icon">
-              <i className="bi bi-telephone-fill"></i>
-            </div>
-            <div className="text-box">
-              <h1>Telefone</h1>
-              <p>(11) 98485-4733</p>
+        <KintsugiBackdrop fade />
+
+        <div className="page-body">
+          <SectionTitle numeral="肆" kicker="Contato" title="Vamos conversar">
+            Tem um projeto, uma vaga ou uma ideia? Escolha o canal que preferir
+            ou deixe uma mensagem.
+          </SectionTitle>
+
+          <div className="grid">
+            <aside className="info">
+              <ul className="channels">
+                {channels.map((c) => (
+                  <li key={c.label}>
+                    <a
+                      className="channel"
+                      href={c.href}
+                      {...(c.external && { target: "_blank", rel: "noreferrer" })}
+                    >
+                      <span className="medallion" aria-hidden="true">
+                        <i className={`bi ${c.icon}`} />
+                      </span>
+                      <span className="channel-text">
+                        <span className="channel-label">{c.label}</span>
+                        <span className="channel-value">{c.value}</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Mesma cena do retrato do Sobre: Fuji entre as ondas */}
+              <div className="scene" aria-hidden="true">
+                <img className="fuji" src={fuji} alt="" draggable="false" />
+                <img className="waves" src={wavePair} alt="" draggable="false" />
+              </div>
+            </aside>
+
+            <div className="form-card">
+              <h2>Envie uma mensagem</h2>
+              <ContactForm />
             </div>
           </div>
-          <div className="contact-item">
-            <div className="icon">
-              <i className="bi bi-envelope-at-fill"></i>
-            </div>
-            <div className="text-box">
-              <h1>E-MAIL</h1>
-              <p>tamashirodev@outlook.com</p>
-            </div>
-          </div>
-        </div>
-        <div className="gap-contact"></div>
-        <div className="form-contact">
-          <ContactForm />
         </div>
       </Container>
       <Footer />

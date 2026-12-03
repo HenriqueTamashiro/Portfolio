@@ -1,159 +1,342 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+import kanjiMask from "../../assets/imgs/kintsugi/kanji-tamashiro.webp";
+import marble from "../../assets/imgs/kintsugi/marble.webp";
+
+/* ---------- Movimentos sutis ---------- */
+
+/* Ondula como mar de verdade: sobe, desliza e inclina pouco, a partir da base */
+const swell = keyframes`
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+  30%  { transform: translate3d(calc(var(--drift) * 0.6), -6px, 0) rotate(calc(var(--tilt) * 0.5)) scale(1.006, 1.012); }
+  60%  { transform: translate3d(var(--drift), -11px, 0) rotate(var(--tilt)) scale(1.012, 1.022); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+`;
+
+/* Entrada: a onda "chega" de baixo */
+const rise = keyframes`
+  from { opacity: 0; transform: translate3d(0, 18%, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+`;
+
+const float = keyframes`
+  0%, 100% { transform: translate3d(-50%, 0, 0); }
+  50%      { transform: translate3d(-50%, -6px, 0); }
+`;
+
+const fadeUp = keyframes`
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+`;
+
+/* Reflexo dourado que atravessa o kanji de tempos em tempos */
+const sheen = keyframes`
+  0%, 62%  { background-position: 160% 0; }
+  100%     { background-position: -60% 0; }
+`;
+
+/* Linhas de água: cada camada desliza num ritmo diferente (paralaxe) */
+const current = keyframes`
+  0%   { transform: translate3d(-90px, 0, 0); }
+  100% { transform: translate3d(85px, 0, 0); }
+`;
 
 export const HeroStyle = styled.section`
-  .hero {
-    display: flex;
-    align-items: center;
-    color: ${({ theme }) => theme.colors.textColor};
-    font-family: "Inter", "Poppins", sans-serif;
+  --sea-h: clamp(170px, 34vh, 380px);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: calc(64px + clamp(1rem, 4vh, 2.5rem)) 1.25rem calc(var(--sea-h) * 0.62);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: ${({ theme }) => theme.colors.textColor};
+  /* Mármore kintsugi (do Figma) + um brilho suave no centro para o texto */
+  background:
+    radial-gradient(ellipse 45% 40% at 50% 40%, #ffffffb3 0%, transparent 70%),
+    url(${marble}) center top / cover no-repeat,
+    ${({ theme }) => theme.palette.paper};
+
+  /* ---------- Céu: Fuji em aquarela, bem ao fundo ---------- */
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
   }
 
-  .hero-content {
-    max-width: 720px;
+  .fuji {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--sea-h) * 0.55);
+    width: min(78vw, 900px);
+    opacity: 0.55;
+    transform: translate3d(-50%, 0, 0);
+    animation: ${float} 14s ease-in-out infinite;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   }
 
-  .intro {
+  /* ---------- Conteúdo central ---------- */
+  .content {
+    position: relative;
+    z-index: 2;
     display: flex;
-    width: 103%;
     flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .intro h2 {
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    font-weight: 400;
-    color: ${({ theme }) => theme.colors.textMuted};
-    display: flex;
     align-items: center;
-    gap: 6px;
+    text-align: center;
+    max-width: 760px;
   }
 
-  .dot {
-    color: ${({ theme }) => theme.colors.tealGlow};
+  .content > * {
+    opacity: 0;
   }
-
-  .line {
-    width: 60px;
-    height: 3px;
-    margin: 0.6rem 0;
-    stroke-dasharray: 800;
-    stroke-dashoffset: 800;
-    animation: drawLine 18s linear infinite;
+  &.live .content > * {
+    animation: ${fadeUp} 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   }
+  .content > :nth-child(1) { animation-delay: 0.15s; }
+  .content > :nth-child(2) { animation-delay: 0.3s; }
+  .content > :nth-child(3) { animation-delay: 0.55s; }
+  .content > :nth-child(4) { animation-delay: 0.7s; }
+  .content > :nth-child(5) { animation-delay: 0.85s; }
+  .content > :nth-child(6) { animation-delay: 1s; }
 
-  @keyframes drawLine {
-    0% {
-      stroke-dashoffset: 800;
-    }
-    50% {
-      stroke-dashoffset: 0;
-    }
-    100% {
-      stroke-dashoffset: -800;
-    }
-  }
-
-  .intro h3 {
-    font-size: clamp(1rem, 1.8vw, 1.3rem);
-    font-weight: 400;
+  .eyebrow {
+    margin: 0 0 1.25rem;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: clamp(0.7rem, 1vw, 0.8rem);
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
     color: ${({ theme }) => theme.colors.textMuted};
   }
 
-  .name {
-    font-weight: 700;
-    color: ${({ theme }) => theme.colors.textColor};
+  .kanji {
+    position: relative;
+    height: clamp(170px, 30vh, 330px);
+    aspect-ratio: 790 / 1003;
   }
 
-  .intro h1 {
-    font-size: clamp(3rem, 5.5vw, 6rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin: 0.1rem 0 0.2rem;
+  .kanji img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 22px rgba(10, 44, 96, 0.14));
+  }
+
+  /* O brilho só aparece onde há kanji (máscara = a própria imagem) */
+  .kanji::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
     background: linear-gradient(
-      135deg,
-      ${({ theme }) => theme.colors.purpleGlow} 0%,
-      ${({ theme }) => theme.colors.primaryGlow} 40%,
-      ${({ theme }) => theme.colors.tealGlow} 100%
+      105deg,
+      transparent 42%,
+      rgba(255, 236, 190, 0.75) 50%,
+      transparent 58%
     );
-    background-size: 200% 200%;
+    background-size: 250% 100%;
+    -webkit-mask: url(${kanjiMask}) center / contain no-repeat;
+    mask: url(${kanjiMask}) center / contain no-repeat;
+    mix-blend-mode: screen;
+    animation: ${sheen} 7s ease-in-out 1.8s infinite;
+  }
+
+  .logotype {
+    margin: clamp(1rem, 3vh, 1.75rem) 0 0;
+    font-family: ${({ theme }) => theme.fonts.display};
+    font-size: clamp(1.35rem, 3vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0.42em;
+    margin-right: -0.42em;
+    text-transform: uppercase;
+    background: ${({ theme }) => theme.colors.gradients.gold};
+    background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradientShift 8s ease-in-out infinite;
-    flex-wrap: nowrap;
+    color: ${({ theme }) => theme.palette.gold};
   }
 
-  @keyframes gradientShift {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
+  .ornament {
+    width: min(420px, 70vw);
+    height: auto;
+    margin: clamp(0.75rem, 2vh, 1.1rem) 0;
+  }
+
+  .tagline {
+    margin: 0;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: clamp(0.74rem, 1.2vw, 0.98rem);
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.colors.textColor};
   }
 
   .buttons {
-    margin: 2rem 0 0 0;
+    margin-top: clamp(1.4rem, 3.5vh, 2.25rem);
     display: flex;
-    gap: 12px;
-    flex-wrap: nowrap;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .btn {
-    text-decoration: none;
-    padding: 1em 1.5em;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: clamp(0.85rem, 1.2vw, 0.95rem);
-    transition: all 0.25s ease;
-    letter-spacing: 0.01em;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    min-width: 200px;
+    padding: 0.85em 1.8em;
+    border-radius: 6px;
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease,
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
-  .btn.primary {
-    background: linear-gradient(
-      135deg,
-      ${({ theme }) => theme.colors.menuLightColor},
-      #1a4a8a
-    );
+  .btn.solid {
+    background: ${({ theme }) => theme.palette.navy};
+    color: ${({ theme }) => theme.palette.paper};
+    border: 1.5px solid ${({ theme }) => theme.palette.navy};
+  }
+
+  .btn.solid:hover {
+    background: ${({ theme }) => theme.palette.indigo};
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(10, 44, 96, 0.22);
+  }
+
+  .btn.gold {
+    color: ${({ theme }) => theme.palette.goldDark};
+    background: rgba(255, 253, 248, 0.7);
+    border: 1.5px solid ${({ theme }) => theme.palette.gold};
+  }
+
+  .btn.gold:hover {
+    background: ${({ theme }) => theme.palette.gold};
     color: #fff;
-    border: 1px solid ${({ theme }) => theme.colors.borderAccent};
-    box-shadow: 0 0 20px ${({ theme }) => theme.colors.menuLightColorOpt};
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(192, 145, 58, 0.28);
   }
 
-  .btn.primary:hover {
-    background: linear-gradient(
-      135deg,
-      #1a4a8a,
-      ${({ theme }) => theme.colors.primaryGlow}
-    );
-    box-shadow: 0 0 30px ${({ theme }) => theme.colors.boxShadowLightColor};
-    transform: translateY(-3px);
+  .btn:focus-visible {
+    outline: 2px solid ${({ theme }) => theme.palette.blue};
+    outline-offset: 3px;
   }
 
-  .btn.outline {
-    background: transparent;
-    color: ${({ theme }) => theme.colors.textColor};
-    border: 1px solid ${({ theme }) => theme.colors.primaryBorder};
+  /* ---------- Mar ---------- */
+  .sea {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: var(--sea-h);
+    z-index: 1;
+    pointer-events: none;
   }
 
-  .btn.outline:hover {
-    border-color: ${({ theme }) => theme.colors.primaryGlow};
-    color: ${({ theme }) => theme.colors.primaryGlow};
-    background: ${({ theme }) => theme.colors.menuLightColorOpt};
-    transform: translateY(-3px);
+  .wave-slot {
+    position: absolute;
+    bottom: 10px;
+    opacity: 0;
+  }
+  &.live .wave-slot {
+    animation: ${rise} 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s forwards;
   }
 
-  @media (max-width: 768px) {
-    .intro h1 {
-      white-space: normal;
-      overflow-wrap: anywhere;
+  .wave-slot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 100%;
+    animation: ${swell} var(--period) ease-in-out var(--delay) infinite;
+    will-change: transform;
+  }
+
+  /* Crista curvando para a direita, ancorada no canto esquerdo */
+  .wave-slot.left {
+    left: -3vw;
+    width: min(44vw, 640px);
+  }
+  .wave-slot.left img {
+    --drift: 10px;
+    --tilt: -0.9deg;
+    --period: 9s;
+    --delay: 0s;
+  }
+
+  /* Crista curvando para a esquerda, ancorada no canto direito */
+  .wave-slot.right {
+    right: -3vw;
+    width: min(48vw, 700px);
+  }
+  &.live .wave-slot.right {
+    animation-delay: 0.45s;
+  }
+  .wave-slot.right img {
+    --drift: -12px;
+    --tilt: 0.9deg;
+    --period: 11s;
+    --delay: -3.5s;
+  }
+
+  .ripples {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: clamp(44px, 8vh, 90px);
+  }
+
+  .parallax > use {
+    animation: ${current} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  }
+  .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(29, 91, 163, 0.10); }
+  .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(199, 208, 221, 0.55); }
+  .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 15s; fill: rgba(10, 44, 96, 0.07); }
+  /* última camada = cor do papel → o hero "derrete" na próxima seção */
+  .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; fill: ${({ theme }) => theme.palette.paper}; }
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width: 720px) {
+    --sea-h: clamp(140px, 26vh, 220px);
+
+    .wave-slot.left { width: 64vw; left: -14vw; }
+    .wave-slot.right { width: 68vw; right: -16vw; }
+    .eyebrow { font-size: 0.62rem; letter-spacing: 0.2em; }
+    .tagline { letter-spacing: 0.18em; }
+    .logotype { letter-spacing: 0.3em; margin-right: -0.3em; }
+    .btn {
+      min-width: 0;
+      flex: 1 1 150px;
+      padding: 0.85em 1em;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+  }
+
+  /* ---------- Acessibilidade: sem movimento contínuo ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .fuji,
+    .wave-slot img,
+    .kanji::after,
+    .parallax > use {
+      animation: none;
+    }
+    &.live .content > *,
+    &.live .wave-slot {
+      animation-duration: 0.01ms;
+      animation-delay: 0s;
     }
   }
 `;

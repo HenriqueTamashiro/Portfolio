@@ -89,8 +89,8 @@ export default function Cards({
               )}
             </div>
             <div className="postedContainer">
-              <div className="posted" alt="Data">
-                {post.created_at?.toLocaleDateString()}
+              <div className="posted">
+                {post.created_at?.toLocaleDateString("pt-BR")}
               </div>
             </div>
 

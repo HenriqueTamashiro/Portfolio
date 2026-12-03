@@ -1,56 +1,70 @@
 import { WindowLayout } from "./styled";
 
+/*
+ * Cada <label htmlFor="x"> aponta para o <input id="x">: clicar no rótulo
+ * foca o campo e o leitor de tela anuncia o nome certo.
+ * `name` é a chave com que o valor seria enviado no POST.
+ */
 export default function ContactForm() {
   return (
     <WindowLayout>
-      <form method="POST" action={""}>
-        <div className="form-wrapper">
-          <label htmlFor="name">
-            <span className="text-label name">Nome</span>
+      <form method="POST" action="">
+        <div className="row">
+          <label htmlFor="contact-name">
+            <span className="text-label">Nome</span>
             <input
-              id="name"
+              id="contact-name"
+              name="name"
               type="text"
-              className="input-name"
-              placeholder="Nome"
+              autoComplete="given-name"
+              placeholder="Seu nome"
             />
           </label>
-          <label htmlFor="sobrenome">
-            <span className="text-label surname">Sobrenome</span>
+          <label htmlFor="contact-surname">
+            <span className="text-label">Sobrenome</span>
             <input
+              id="contact-surname"
+              name="surname"
               type="text"
-              className="input-surname"
-              placeholder="Sobrenome"
-            />
-          </label>
-          <label htmlFor="surname">
-            <span className="text-label email">E-mail</span>
-            <input
-              id="surname"
-              type="text"
-              className="input-email"
-              placeholder="E-mail"
-            />
-          </label>
-          <label htmlFor="phone">
-            <span className="text-label phone">Telefone</span>
-            <input
-              id="phone"
-              type="tel"
-              className="input-phone"
-              placeholder="Telefone"
-            />
-          </label>
-          <label htmlFor="message">
-            <span className="text-label message">Mensagem</span>
-            <textarea
-              id="message"
-              type="textarea"
-              className="input-message"
-              placeholder="Escreva sua mensagem aqui..."
+              autoComplete="family-name"
+              placeholder="Seu sobrenome"
             />
           </label>
         </div>
-        <button type="submit">Enviar</button>
+
+        <div className="row">
+          <label htmlFor="contact-email">
+            <span className="text-label">E-mail</span>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder="voce@exemplo.com"
+            />
+          </label>
+          <label htmlFor="contact-phone">
+            <span className="text-label">Telefone</span>
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              placeholder="(11) 90000-0000"
+            />
+          </label>
+        </div>
+
+        <label htmlFor="contact-message">
+          <span className="text-label">Mensagem</span>
+          <textarea
+            id="contact-message"
+            name="message"
+            placeholder="Conte um pouco sobre o seu projeto ou ideia..."
+          />
+        </label>
+
+        <button type="submit">Enviar mensagem</button>
       </form>
     </WindowLayout>
   );

@@ -1,36 +1,31 @@
 import styled from "styled-components";
+import { seigaiha } from "../../styles/patterns";
 
 export const TechGridStyle = styled.section`
   position: relative;
+  isolation: isolate;
   width: 100%;
-  padding: 4rem clamp(1rem, 5vw, 3rem);
-  border-top: 1px solid ${({ theme }) => theme.colors.primaryBorder};
-  border-bottom: 1px solid ${({ theme }) => theme.colors.primaryBorder};
-  background: ${({ theme }) => theme.colors.primaryDarkColor};
+  padding: clamp(4rem, 9vw, 6.5rem) clamp(1rem, 5vw, 3rem);
 
-  .grid-header {
-    text-align: center;
-    margin-bottom: 3rem;
-
-    h1 {
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
-      font-weight: 700;
-      color: ${({ theme }) => theme.colors.textColor};
-      margin: 0;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-    }
+  /* Seigaiha dourado bem leve, sumindo no topo e na base */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    ${({ theme }) => seigaiha(theme.palette.paper, `${theme.palette.gold}12`, 90)}
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
   }
 
-  .tech-grid-container {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-    width: 100%;
-    max-width: 1200px;
+  .tech-grid {
+    list-style: none;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 0;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: clamp(0.9rem, 1.8vw, 1.4rem);
   }
 
   .tech-card {
@@ -38,171 +33,128 @@ export const TechGridStyle = styled.section`
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: clamp(1.5rem, 3vw, 2rem);
-    min-height: clamp(140px, 20vw, 180px);
-    background: ${({ theme }) => theme.colors.cardBackground};
-    border: 1px solid ${({ theme }) => theme.colors.cardBorder};
-    border-radius: 16px;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    z-index: 1;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    gap: 1rem;
+    padding: 1.8rem 1rem 1.5rem;
+    background: ${({ theme }) => theme.palette.ivory}e6;
+    border: 1px solid ${({ theme }) => theme.palette.line};
+    border-radius: 4px;
+    transition:
+      transform 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
 
-    &:hover {
-      background: ${({ theme }) => theme.colors.menuLightColorOpt};
-      border-color: ${({ theme }) => theme.colors.tealGlow};
-      box-shadow: ${({ theme }) => theme.colors.boxShadowTeal};
-      transform: translateY(-8px);
+  /* Fio de ouro que "conserta" o topo do cartão no hover */
+  .tech-card::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 18%;
+    right: 18%;
+    height: 2px;
+    background: ${({ theme }) => theme.colors.gradients.gold};
+    transform: scaleX(0);
+    transition: transform 0.45s ease;
+  }
+
+  .tech-card:hover {
+    transform: translateY(-4px);
+    border-color: ${({ theme }) => theme.palette.gold}88;
+    box-shadow: 0 14px 30px rgba(10, 44, 96, 0.08);
+  }
+
+  .tech-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  /* Medalhão: anel de ouro duplo, como o emblema do site */
+  .medallion {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px solid ${({ theme }) => theme.palette.gold}99;
+    box-shadow:
+      inset 0 0 0 4px ${({ theme }) => theme.palette.ivory},
+      inset 0 0 0 5px ${({ theme }) => theme.palette.gold}40;
+    background: radial-gradient(circle at 50% 35%, #ffffff 0%, ${({ theme }) =>
+        theme.palette.paperDeep} 100%);
+    color: ${({ theme }) => theme.palette.navy};
+    transition:
+      color 0.35s ease,
+      transform 0.6s ease;
+  }
+
+  .tech-card:hover .medallion {
+    color: ${({ theme }) => theme.palette.goldDark};
+    transform: rotate(-8deg);
+  }
+
+  .tech-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .medallion i {
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+
+  .tech-name {
+    font-family: ${({ theme }) => theme.fonts.sans};
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: ${({ theme }) => theme.palette.navy};
+  }
+
+  /* Tablet e celular: cartões horizontais, 2 por linha (sem rolagem interna) */
+  @media (max-width: 900px) {
+    .tech-grid {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 560px;
     }
 
-    .icon-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      transition: all 0.3s ease;
+    .tech-card {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 0.85rem;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .tech-card::before {
+      left: 10%;
+      right: 10%;
+    }
+
+    .medallion {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
     }
 
     .tech-icon {
-      width: clamp(40px, 6vw, 120px);
-      height: clamp(40px, 6vw, 120px);
-      color: ${({ theme }) => theme.colors.textColor};
-      transition: all 0.3s ease;
+      width: 26px;
+      height: 26px;
     }
 
-    i {
-      font-size: clamp(2rem, 4vw, 15rem);
-      color: ${({ theme }) => theme.colors.textColor};
-      transition: all 0.3s ease;
-    }
-
-    &:hover .tech-icon,
-    &:hover i {
-      color: ${({ theme }) => theme.colors.tealGlow};
-      transform: scale(1.1);
+    .medallion i {
+      font-size: 1.4rem;
     }
 
     .tech-name {
-      font-size: clamp(0.85rem, 1.2vw, 1rem);
-      font-weight: 600;
-      color: ${({ theme }) => theme.colors.textColor};
-      margin: 0;
-      text-align: center;
-      text-transform: capitalize;
-      letter-spacing: 0.02em;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
     }
   }
 
-  @media (max-width: 1024px) {
-    .tech-grid-container {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      padding: 1.5rem;
-
-      &::before {
-        background-image:
-          linear-gradient(
-            90deg,
-            transparent calc(33.33% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(33.33% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(33.33% + 0.5px),
-            transparent calc(33.33% + 0.5px),
-            transparent calc(66.66% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(66.66% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(66.66% + 0.5px),
-            transparent calc(66.66% + 0.5px)
-          ),
-          linear-gradient(
-            180deg,
-            transparent calc(50% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(50% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(50% + 0.5px),
-            transparent calc(50% + 0.5px)
-          );
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
-    padding: 3rem clamp(0.8rem, 3vw, 1.5rem);
-
-    .tech-grid-container {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.2rem;
-      padding: 1.2rem;
-      max-height: min(60vh, 460px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-
-      &::before {
-        background-image:
-          linear-gradient(
-            90deg,
-            transparent calc(50% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(50% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(50% + 0.5px),
-            transparent calc(50% + 0.5px)
-          ),
-          linear-gradient(
-            180deg,
-            transparent calc(50% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(50% - 0.5px),
-            ${({ theme }) => theme.colors.primaryBorder} calc(50% + 0.5px),
-            transparent calc(50% + 0.5px)
-          );
-      }
-
-      &::-webkit-scrollbar {
-        width: 6px;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background: ${({ theme }) => theme.colors.primaryBorder};
-        border-radius: 999px;
-      }
-    }
-
-    .tech-card {
-      min-height: clamp(90px, 25vw, 120px);
-      padding: clamp(1rem, 2vw, 1.5rem);
-    }
-  }
-
-  @media (max-width: 480px) {
-    padding: 2rem 0.8rem;
-
-    .tech-grid-container {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      max-width: 250px;
-      max-height: min(60vh, 460px);
-      overflow-y: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-
-      &::before {
-        display: none;
-      }
-
-      &::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-        display: none;
-      }
-
-      &::-webkit-scrollbar-thumb {
-        background: transparent;
-      }
-    }
-
-    .tech-card {
-      min-height: 100px;
-      padding: 1rem;
-    }
-
-    .grid-header h1 {
-      font-size: 1.5rem;
+  @media (prefers-reduced-motion: reduce) {
+    .tech-card,
+    .tech-card::before,
+    .medallion {
+      transition: none;
     }
   }
 `;
