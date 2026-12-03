@@ -1,13 +1,14 @@
 import { Content } from "./styled";
 import LoaderWrapper from "../../components/LoaderWrapper";
 import Window from "../../components/Window/index";
-
-import profilePict from "../../assets/imgs/kintsugi/profile.webp";
+import { useTheme } from "styled-components";
 import KintsugiBackdrop from "../../components/KintsugiBackdrop";
 import Footer from "../../components/Footer";
 import { useEffect, useState } from "react";
 
 export default function About({ progress }) {
+  // Retrato do modo atual: blazer marinho (claro) ou terno verde (escuro)
+  const { profile } = useTheme().images;
   const [visibility, setVisibility] = useState(false);
 
   useEffect(() => {
@@ -32,7 +33,7 @@ export default function About({ progress }) {
     <LoaderWrapper progress={progress}>
       <Content className={visibility ? "show" : "hide"}>
         <KintsugiBackdrop />
-        <Window img={profilePict} progress={progress} />
+        <Window img={profile} progress={progress} />
       </Content>
       <Footer />
     </LoaderWrapper>

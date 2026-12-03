@@ -16,6 +16,8 @@ import fuji from "../../assets/imgs/kintsugi/fuji.webp";
 import fujiSm from "../../assets/imgs/kintsugi/fuji-480.webp";
 import kanji from "../../assets/imgs/kintsugi/kanji-tamashiro.webp";
 import kanjiSm from "../../assets/imgs/kintsugi/kanji-tamashiro-400.webp";
+import profile from "../../assets/imgs/kintsugi/profile.webp"; // blazer marinho
+import profileDark from "../../assets/imgs/kintsugi/profile-dark.webp"; // terno verde
 import marbleDark from "../../assets/imgs/kintsugi/marble-dark.webp";
 import waveGreatDark from "../../assets/imgs/kintsugi/wave-great-dark.webp";
 import waveGreatSmDark from "../../assets/imgs/kintsugi/wave-great-720-dark.webp";
@@ -97,6 +99,7 @@ const darkPalette = {
    versão do modo atual, sem saber qual é */
 const lightImages = {
   marble,
+  profile,
   waveGreat,
   waveGreatSm,
   waveRight,
@@ -115,6 +118,7 @@ const lightImages = {
 
 const darkImages = {
   marble: marbleDark,
+  profile: profileDark,
   waveGreat: waveGreatDark,
   waveGreatSm: waveGreatSmDark,
   waveRight: waveRightDark,
