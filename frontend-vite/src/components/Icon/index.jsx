@@ -14,6 +14,8 @@ import EnvelopeAt from "bootstrap-icons/icons/envelope-at.svg?react";
 import Telephone from "bootstrap-icons/icons/telephone.svg?react";
 import Typescript from "bootstrap-icons/icons/typescript.svg?react";
 import Javascript from "bootstrap-icons/icons/javascript.svg?react";
+import MoonStars from "bootstrap-icons/icons/moon-stars.svg?react";
+import Sun from "bootstrap-icons/icons/sun.svg?react";
 
 const ICONS = {
   github: Github,
@@ -23,6 +25,8 @@ const ICONS = {
   telephone: Telephone,
   typescript: Typescript,
   javascript: Javascript,
+  "moon-stars": MoonStars,
+  sun: Sun,
 };
 
 export default function Icon({ name, className = "icon", ...rest }) {

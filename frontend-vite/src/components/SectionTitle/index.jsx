@@ -19,7 +19,7 @@ export default function SectionTitle({ numeral, kicker, title, children }) {
       )}
       {kicker && <p className="kicker">{kicker}</p>}
       <h2>{title}</h2>
-      <img className="ornament" src={ornament} alt="" aria-hidden="true" />
+      <img className="ornament" src={ornament} width="600" height="55" alt="" aria-hidden="true" />
       {children && <p className="subtitle">{children}</p>}
     </TitleStyle>
   );

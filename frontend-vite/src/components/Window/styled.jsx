@@ -50,7 +50,7 @@ export const WindowLayout = styled.div`
       #f0c56a,
       ${({ theme }) => theme.palette.goldDark}
     );
-    box-shadow: 0 10px 30px rgba(143, 102, 36, 0.18);
+    box-shadow: 0 10px 30px rgba(${({ theme }) => theme.rgb.goldDark}, 0.18);
   }
 
   .disc {
@@ -61,7 +61,7 @@ export const WindowLayout = styled.div`
     background: radial-gradient(
       circle at 50% 35%,
       ${({ theme }) => theme.palette.ivory} 0%,
-      #eef1f5 70%,
+      ${({ theme }) => theme.palette.discMid} 70%,
       ${({ theme }) => theme.palette.mist} 100%
     );
   }

@@ -3,6 +3,8 @@ import { useLocation } from "react-router-dom";
 import { Nav } from "./styled";
 import WaveLink from "../WaveTransition/WaveLink";
 import emblem from "../../assets/imgs/kintsugi/emblem.webp";
+import Icon from "../Icon";
+import { useColorMode } from "../../styles/colorMode";
 
 const links = [
   { to: "/", label: "Home" },
@@ -15,6 +17,8 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const { mode, toggle } = useColorMode();
+  const isDark = mode === "dark";
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -59,6 +63,17 @@ export default function Header() {
           </WaveLink>
         ))}
       </div>
+
+      {/* Mostra o ícone do modo para o qual o clique LEVA */}
+      <button
+        type="button"
+        className="mode-toggle"
+        onClick={toggle}
+        aria-label={isDark ? "Ativar modo claro" : "Ativar modo escuro"}
+        title={isDark ? "Modo claro" : "Modo escuro"}
+      >
+        <Icon name={isDark ? "sun" : "moon-stars"} />
+      </button>
 
       <WaveLink to="/contact" className="cta" onClick={handleNavigate}>
         Vamos conversar

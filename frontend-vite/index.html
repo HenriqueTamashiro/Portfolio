@@ -7,12 +7,30 @@
     <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
+    <meta
+      name="description"
+      content="Henrique Tamashiro, Forward Deployed Engineer: projetos em React, TypeScript, NestJS e React Native, de bots para Microsoft Teams a plataformas com inteligência artificial."
     />
+    <meta name="theme-color" content="#faf7ef" />
+    <!-- Modo escuro sem "flash": pinta o fundo antes do React carregar.
+         Mesma regra de src/styles/colorMode.jsx (chave "color-mode"). -->
+    <script>
+      (function () {
+        var mode;
+        try { mode = localStorage.getItem("color-mode"); } catch (e) {}
+        if (mode !== "light" && mode !== "dark") {
+          mode = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        if (mode === "dark") {
+          var root = document.documentElement;
+          root.style.background = "#0a2024";
+          root.style.colorScheme = "dark";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0a2024");
+        }
+      })();
+    </script>
+    <!-- Fontes: hospedadas no próprio site (src/styles/fonts.css);
+         o preload delas e do kanji é injetado pelo vite.config.js -->
     <title>Tamashiro DEV</title>
   </head>
   <body>

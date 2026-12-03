@@ -111,7 +111,7 @@ export const Content = styled.div`
 
   .card:hover {
     border-color: ${({ theme }) => theme.palette.gold}88;
-    box-shadow: 0 14px 30px rgba(10, 44, 96, 0.08);
+    box-shadow: 0 14px 30px rgba(${({ theme }) => theme.rgb.shadow}, 0.08);
   }
 
   .num {

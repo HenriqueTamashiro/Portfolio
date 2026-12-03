@@ -57,8 +57,8 @@ export default createGlobalStyle`
     /* Papel washi: fibras bem leves (ruído SVG) + luz quente difusa */
     background-image:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      radial-gradient(ellipse at 20% 0%, #fffaf0 0%, transparent 55%),
-      radial-gradient(ellipse at 80% 100%, #e9eef5 0%, transparent 60%);
+      radial-gradient(ellipse at 20% 0%, ${({ theme }) => theme.palette.glowWarm} 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 100%, ${({ theme }) => theme.palette.glowCool} 0%, transparent 60%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }

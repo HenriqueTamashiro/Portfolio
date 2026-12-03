@@ -2,16 +2,33 @@ import { useEffect, useId, useRef, useState } from "react";
 import WaveLink from "../WaveTransition/WaveLink";
 import { useWaveTransition } from "../WaveTransition/context";
 import { HeroStyle } from "./styled";
-import kanji from "../../assets/imgs/kintsugi/kanji-tamashiro.webp";
-import fuji from "../../assets/imgs/kintsugi/fuji.webp";
 import ornament from "../../assets/imgs/kintsugi/ornament.webp";
-import waveLeft from "../../assets/imgs/kintsugi/wave-great.webp";
-import waveRight from "../../assets/imgs/kintsugi/wave-right.webp";
+import { useTheme } from "styled-components";
+
+/*
+ * srcset = "arquivo largura-real w"; sizes = largura exibida (CSS).
+ * O navegador multiplica sizes pela densidade da tela e baixa a menor
+ * versão que basta: celular → as versões pequenas, desktop → as grandes.
+ * Os sizes espelham as larguras de ./styled.jsx (.kanji, .wave-slot, .fuji).
+ */
+const KANJI_SIZES = "(max-width: 720px) 200px, 260px";
 
 /* Imagens que precisam estar prontas antes de a onda revelar a Home */
 const CRITICAL = ["hero-kanji", "hero-wave-left", "hero-wave-right"];
 
 export default function Hero({ progress }) {
+  // Ilustrações do modo atual (claro: índigo; escuro: turquesa) — ver themes/kintsugi.jsx
+  const { images } = useTheme();
+  const {
+    kanji,
+    kanjiSm,
+    fuji,
+    fujiSm,
+    waveGreat: waveLeft, // renomeia: aqui ela é a onda da esquerda
+    waveGreatSm: waveLeftSm,
+    waveRight,
+    waveRightSm,
+  } = images;
   const waveId = useId().replace(/:/g, ""); // ids de SVG não aceitam ":"
   const imgs = useRef({});
   // Animações de entrada só começam quando o loading (splash ou mar) sai da frente
@@ -48,7 +65,16 @@ export default function Hero({ progress }) {
   return (
     <HeroStyle className={live ? "live" : undefined}>
       <div className="sky" aria-hidden="true">
-        <img className="fuji" src={fuji} alt="" draggable="false" />
+        <img
+          className="fuji"
+          src={fuji}
+          srcSet={`${fujiSm} 480w, ${fuji} 889w`}
+          sizes="min(78vw, 900px)"
+          width="889"
+          height="380"
+          alt=""
+          draggable="false"
+        />
       </div>
 
       <div className="content">
@@ -59,6 +85,9 @@ export default function Hero({ progress }) {
         <div className="kanji">
           <img
             src={kanji}
+            srcSet={`${kanjiSm} 400w, ${kanji} 520w`}
+            sizes={KANJI_SIZES}
+            fetchPriority="high" /* LCP: baixa antes das outras imagens */
             alt="玉城 — Tamashiro"
             width="790"
             height="1003"
@@ -69,7 +98,14 @@ export default function Hero({ progress }) {
 
         <h1 className="logotype">Tamashiro Dev</h1>
 
-        <img className="ornament" src={ornament} alt="" aria-hidden="true" />
+        <img
+          className="ornament"
+          src={ornament}
+          width="600"
+          height="55"
+          alt=""
+          aria-hidden="true"
+        />
 
         <p className="tagline">
           Desenvolvendo soluções digitais
@@ -91,6 +127,10 @@ export default function Hero({ progress }) {
         <div className="wave-slot left">
           <img
             src={waveLeft}
+            srcSet={`${waveLeftSm} 720w, ${waveLeft} 1280w`}
+            sizes="(max-width: 720px) 64vw, min(44vw, 640px)"
+            width="1280"
+            height="936"
             alt=""
             draggable="false"
             {...track("hero-wave-left")}
@@ -99,6 +139,10 @@ export default function Hero({ progress }) {
         <div className="wave-slot right">
           <img
             src={waveRight}
+            srcSet={`${waveRightSm} 760w, ${waveRight} 1331w`}
+            sizes="(max-width: 720px) 68vw, min(48vw, 700px)"
+            width="1331"
+            height="836"
             alt=""
             draggable="false"
             {...track("hero-wave-right")}

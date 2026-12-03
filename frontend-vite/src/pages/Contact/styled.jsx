@@ -53,7 +53,7 @@ export const Container = styled.div`
   .channel:hover {
     border-color: ${({ theme }) => theme.palette.gold}88;
     transform: translateX(4px);
-    box-shadow: 0 10px 24px rgba(10, 44, 96, 0.07);
+    box-shadow: 0 10px 24px rgba(${({ theme }) => theme.rgb.shadow}, 0.07);
   }
 
   /* Mesmo medalhão das Tecnologias */
@@ -70,7 +70,7 @@ export const Container = styled.div`
       inset 0 0 0 4px ${({ theme }) => theme.palette.gold}40;
     background: radial-gradient(
       circle at 50% 35%,
-      #ffffff 0%,
+      ${({ theme }) => theme.palette.highlight} 0%,
       ${({ theme }) => theme.palette.paperDeep} 100%
     );
     color: ${({ theme }) => theme.palette.navy};
@@ -142,7 +142,7 @@ export const Container = styled.div`
     background: ${({ theme }) => theme.palette.ivory};
     border: 1px solid ${({ theme }) => theme.palette.line};
     border-radius: 4px;
-    box-shadow: 0 18px 40px rgba(10, 44, 96, 0.06);
+    box-shadow: 0 18px 40px rgba(${({ theme }) => theme.rgb.shadow}, 0.06);
   }
 
   .form-card::before {

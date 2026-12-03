@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import SectionTitle from "../SectionTitle";
-import waveSmall from "../../assets/imgs/kintsugi/wave-small.webp";
-import waveCurl from "../../assets/imgs/kintsugi/wave-curl.webp";
+import { useTheme } from "styled-components";
 import { Content } from "./styled";
 
 const principles = [
@@ -32,6 +31,7 @@ const CRACK =
   "M10 0 L12 60 L8 130 L13 210 L9 290 L11 360 L6 440 L12 520 L10 600 L14 680 L8 760 L11 840 L9 920 L10 1000";
 
 export default function Timeline() {
+  const { waveSmall, waveSmallSm, waveCurl, waveCurlSm } = useTheme().images;
   // Revela cada etapa quando entra na tela, uma depois da outra
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -62,12 +62,22 @@ export default function Timeline() {
       <img
         className="deco deco-left"
         src={waveSmall}
+        srcSet={`${waveSmallSm} 420w, ${waveSmall} 680w`}
+        sizes="clamp(180px, 22vw, 340px)"
+        width="680"
+        height="444"
+        loading="lazy" /* abaixo da dobra: não disputa banda com o Hero */
         alt=""
         aria-hidden="true"
       />
       <img
         className="deco deco-right"
         src={waveCurl}
+        srcSet={`${waveCurlSm} 420w, ${waveCurl} 640w`}
+        sizes="clamp(180px, 20vw, 320px)"
+        width="640"
+        height="433"
+        loading="lazy"
         alt=""
         aria-hidden="true"
       />

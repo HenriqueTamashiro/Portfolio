@@ -1,6 +1,5 @@
 import styled, { keyframes } from "styled-components";
 import { seigaiha } from "../../styles/patterns";
-import marble from "../../assets/imgs/kintsugi/marble.webp";
 
 /*
  * ENTRE PÁGINAS — véu de mármore + uma onda atravessando a tela
@@ -91,7 +90,7 @@ export const Overlay = styled.div`
     position: absolute;
     inset: 0;
     opacity: 0;
-    background: url(${marble}) center / cover no-repeat
+    background: url(${({ theme }) => theme.images.marble}) center / cover no-repeat
       ${({ theme }) => theme.palette.paper};
     will-change: opacity;
   }
@@ -160,7 +159,7 @@ export const Overlay = styled.div`
   }
 
   &[data-phase="splash-out"] .splash {
-    animation: ${splashOut} 800ms ease forwards;
+    animation: ${splashOut} 400ms ease forwards; /* = SPLASH_OUT_MS em ./index.jsx */
   }
 
   /* Seigaiha dourado, mais forte no centro e sumindo nas bordas */

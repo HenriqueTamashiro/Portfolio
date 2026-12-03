@@ -1,8 +1,7 @@
 import { WindowLayout } from "./styled";
 import { Posts } from "../../Placeholder/data2.jsx";
 import { useEffect } from "react";
-import fuji from "../../assets/imgs/kintsugi/fuji.webp";
-import wavePair from "../../assets/imgs/kintsugi/wave-pair.webp";
+import { useTheme } from "styled-components";
 import ornament from "../../assets/imgs/kintsugi/ornament.webp";
 
 /*
@@ -10,6 +9,7 @@ import ornament from "../../assets/imgs/kintsugi/ornament.webp";
  * ornamento, nome e apresentação centralizados; as áreas de atuação vêm abaixo.
  */
 export default function Window({ img, progress }) {
+  const { fuji, wavePair } = useTheme().images; // versão do modo claro/escuro
   useEffect(() => {
     progress.register("post-about-render", "post-about-image");
 
@@ -37,7 +37,7 @@ export default function Window({ img, progress }) {
           <img className="waves" src={wavePair} alt="" draggable="false" />
         </figure>
 
-        <img className="ornament" src={ornament} alt="" aria-hidden="true" />
+        <img className="ornament" src={ornament} width="600" height="55" alt="" aria-hidden="true" />
         <h1 className="name">Henrique Tamashiro</h1>
 
         <p className="presentation">

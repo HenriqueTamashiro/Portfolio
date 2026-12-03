@@ -1,7 +1,6 @@
 import { useId } from "react";
 import emblem from "../../assets/imgs/kintsugi/emblem.webp";
-import waveLeft from "../../assets/imgs/kintsugi/wave-great.webp";
-import waveRight from "../../assets/imgs/kintsugi/wave-right.webp";
+import { useTheme } from "styled-components";
 import { StyledFooter } from "./styled";
 import Icon from "../Icon";
 
@@ -12,6 +11,9 @@ import Icon from "../Icon";
  *   → emblema sobre a junção → barra com direitos e redes
  */
 export default function Footer() {
+  // Mesmas ondas do Hero, na versão do modo atual (ver themes/kintsugi.jsx)
+  const { waveGreat: waveLeft, waveGreatSm: waveLeftSm, waveRight, waveRightSm } =
+    useTheme().images;
   const waveId = `footer-${useId().replace(/:/g, "")}`; // ids de SVG não aceitam ":"
 
   return (
@@ -20,6 +22,10 @@ export default function Footer() {
         <img
           className="wave left"
           src={waveLeft}
+          srcSet={`${waveLeftSm} 720w, ${waveLeft} 1280w`}
+          sizes="280px"
+          width="1280"
+          height="936"
           alt=""
           draggable="false"
           loading="lazy"
@@ -27,6 +33,10 @@ export default function Footer() {
         <img
           className="wave right"
           src={waveRight}
+          srcSet={`${waveRightSm} 760w, ${waveRight} 1331w`}
+          sizes="350px"
+          width="1331"
+          height="836"
           alt=""
           draggable="false"
           loading="lazy"

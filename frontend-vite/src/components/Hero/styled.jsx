@@ -1,6 +1,4 @@
 import styled, { keyframes } from "styled-components";
-import kanjiMask from "../../assets/imgs/kintsugi/kanji-tamashiro.webp";
-import marble from "../../assets/imgs/kintsugi/marble.webp";
 
 /* ---------- Movimentos sutis ---------- */
 
@@ -53,8 +51,8 @@ export const HeroStyle = styled.section`
   color: ${({ theme }) => theme.colors.textColor};
   /* Mármore kintsugi (do Figma) + um brilho suave no centro para o texto */
   background:
-    radial-gradient(ellipse 45% 40% at 50% 40%, #ffffffb3 0%, transparent 70%),
-    url(${marble}) center top / cover no-repeat,
+    radial-gradient(ellipse 45% 40% at 50% 40%, ${({ theme }) => theme.palette.heroGlow} 0%, transparent 70%),
+    url(${({ theme }) => theme.images.marble}) center top / cover no-repeat,
     ${({ theme }) => theme.palette.paper};
 
   /* ---------- Céu: Fuji em aquarela, bem ao fundo ---------- */
@@ -70,6 +68,7 @@ export const HeroStyle = styled.section`
     left: 50%;
     bottom: calc(var(--sea-h) * 0.55);
     width: min(78vw, 900px);
+    height: auto; /* width/height no <img> só reservam a proporção */
     opacity: 0.55;
     transform: translate3d(-50%, 0, 0);
     animation: ${float} 14s ease-in-out infinite;
@@ -104,7 +103,7 @@ export const HeroStyle = styled.section`
   .eyebrow {
     margin: 0 0 1.25rem;
     font-family: ${({ theme }) => theme.fonts.sans};
-    font-size: clamp(0.7rem, 1vw, 0.8rem);
+    font-size: clamp(0.75rem, 1vw, 0.8rem);
     font-weight: 500;
     letter-spacing: 0.32em;
     text-transform: uppercase;
@@ -121,7 +120,7 @@ export const HeroStyle = styled.section`
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 14px 22px rgba(10, 44, 96, 0.14));
+    filter: drop-shadow(0 14px 22px rgba(${({ theme }) => theme.rgb.shadow}, 0.14));
   }
 
   /* O brilho só aparece onde há kanji (máscara = a própria imagem) */
@@ -137,8 +136,10 @@ export const HeroStyle = styled.section`
       transparent 58%
     );
     background-size: 250% 100%;
-    -webkit-mask: url(${kanjiMask}) center / contain no-repeat;
-    mask: url(${kanjiMask}) center / contain no-repeat;
+    /* Máscara só usa o contorno (alpha); vem do tema para reaproveitar o
+       mesmo arquivo do <img> do kanji, que já está em cache */
+    -webkit-mask: url(${({ theme }) => theme.images.kanjiSm}) center / contain no-repeat;
+    mask: url(${({ theme }) => theme.images.kanjiSm}) center / contain no-repeat;
     mix-blend-mode: screen;
     animation: ${sheen} 7s ease-in-out 1.8s infinite;
   }
@@ -169,7 +170,7 @@ export const HeroStyle = styled.section`
   .tagline {
     margin: 0;
     font-family: ${({ theme }) => theme.fonts.sans};
-    font-size: clamp(0.74rem, 1.2vw, 0.98rem);
+    font-size: clamp(0.75rem, 1.2vw, 0.98rem); /* mínimo 12px */
     font-weight: 400;
     line-height: 2;
     letter-spacing: 0.3em;
@@ -214,20 +215,20 @@ export const HeroStyle = styled.section`
   .btn.solid:hover {
     background: ${({ theme }) => theme.palette.indigo};
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(10, 44, 96, 0.22);
+    box-shadow: 0 10px 24px rgba(${({ theme }) => theme.rgb.shadow}, 0.22);
   }
 
   .btn.gold {
     color: ${({ theme }) => theme.palette.goldDark};
-    background: rgba(255, 253, 248, 0.7);
+    background: rgba(${({ theme }) => theme.rgb.ivory}, 0.7);
     border: 1.5px solid ${({ theme }) => theme.palette.gold};
   }
 
   .btn.gold:hover {
     background: ${({ theme }) => theme.palette.gold};
-    color: #fff;
+    color: ${({ theme }) => theme.palette.onAccent};
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(192, 145, 58, 0.28);
+    box-shadow: 0 10px 24px rgba(${({ theme }) => theme.rgb.gold}, 0.28);
   }
 
   .btn:focus-visible {
@@ -300,9 +301,9 @@ export const HeroStyle = styled.section`
   .parallax > use {
     animation: ${current} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
   }
-  .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(29, 91, 163, 0.10); }
-  .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(199, 208, 221, 0.55); }
-  .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 15s; fill: rgba(10, 44, 96, 0.07); }
+  .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(${({ theme }) => theme.rgb.blue}, 0.10); }
+  .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(${({ theme }) => theme.rgb.mist}, 0.55); }
+  .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 15s; fill: rgba(${({ theme }) => theme.rgb.shadow}, 0.07); }
   /* última camada = cor do papel → o hero "derrete" na próxima seção */
   .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; fill: ${({ theme }) => theme.palette.paper}; }
 
@@ -312,7 +313,7 @@ export const HeroStyle = styled.section`
 
     .wave-slot.left { width: 64vw; left: -14vw; }
     .wave-slot.right { width: 68vw; right: -16vw; }
-    .eyebrow { font-size: 0.62rem; letter-spacing: 0.2em; }
+    .eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; } /* ≥ 12px: legível */
     .tagline { letter-spacing: 0.18em; }
     .logotype { letter-spacing: 0.3em; margin-right: -0.3em; }
     .btn {

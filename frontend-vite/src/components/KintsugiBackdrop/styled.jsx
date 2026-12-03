@@ -1,12 +1,11 @@
 import styled, { css } from "styled-components";
-import marble from "../../assets/imgs/kintsugi/marble.webp";
 
 export const Backdrop = styled.div`
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: url(${marble}) center top / cover no-repeat
+  background: url(${({ theme }) => theme.images.marble}) center top / cover no-repeat
     ${({ theme }) => theme.palette.paper};
 
   /* $ = prop só para o CSS (styled-components não a repassa ao HTML) */

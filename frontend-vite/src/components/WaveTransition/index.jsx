@@ -3,15 +3,15 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { WaveTransitionContext } from "./context";
 import { Overlay } from "./styled";
 import emblem from "../../assets/imgs/kintsugi/emblem.webp";
-import wave from "../../assets/imgs/kintsugi/wave-solo.webp";
+import { useTheme } from "styled-components";
 
 /* Precisam bater com as durações das animações em ./styled.jsx */
 const COVER_MS = 1100; // mar entra e cobre a tela
 const REVEAL_MS = 1200; // mar segue viagem e revela a página nova
 const MIN_HOLD_MS = 350; // tempo mínimo coberto (evita "piscar")
 const MAX_HOLD_MS = 2600; // se a página nunca avisar que carregou, revela assim mesmo
-const SPLASH_MIN_MS = 900; // splash inicial fica pelo menos isso (não "pisca")
-const SPLASH_OUT_MS = 800; // fade de saída do splash
+const SPLASH_MIN_MS = 300; // splash fica pelo menos isso (não "pisca"); era 900, encurtado pelo LCP
+const SPLASH_OUT_MS = 400; // fade de saída do splash (= animação splashOut em ./styled.jsx)
 
 function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -29,6 +29,7 @@ function prefersReducedMotion() {
  */
 export default function WaveTransitionProvider({ children }) {
   const navigate = useNavigate();
+  const wave = useTheme().images.waveSolo; // onda da transição no modo atual
   const { pathname } = useLocation();
 
   const [phase, setPhaseState] = useState("splash");
@@ -53,12 +54,30 @@ export default function WaveTransitionProvider({ children }) {
 
   useEffect(() => clearTimers, [clearTimers]);
 
-  // Decodifica a onda enquanto o splash está na tela: a 1ª transição não engasga.
+  /*
+   * A onda (~140–240 kB) só é usada na 1ª troca de página. Baixá-la junto com a
+   * abertura disputava banda com o kanji do Hero (o LCP). Agora ela entra
+   * no DOM só quando o site fica ocioso depois do splash, e é decodificada
+   * nesse momento: a 1ª transição continua sem engasgo.
+   */
+  const [waveLoaded, setWaveLoaded] = useState(false);
   useEffect(() => {
-    const img = new Image();
-    img.src = wave;
-    img.decode?.().catch(() => {});
-  }, []);
+    if (waveLoaded || phase !== "idle") return undefined;
+    const load = () => {
+      const img = new Image();
+      img.src = wave;
+      img.decode?.().catch(() => {});
+      setWaveLoaded(true);
+    };
+    // requestIdleCallback: roda quando o navegador não tem nada urgente
+    // (o Safari não tem → setTimeout como reserva)
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(load, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(load, 300);
+    return () => clearTimeout(id);
+  }, [phase, waveLoaded, wave]);
 
   // Idempotente: só a PRIMEIRA chamada agenda a saída. Chamadas repetidas
   // (páginas que re-renderizam e voltam a "Success") não adiam mais nada.
@@ -106,6 +125,7 @@ export default function WaveTransitionProvider({ children }) {
 
       clearTimers();
       revealScheduled.current = false;
+      setWaveLoaded(true); // clique antes do "ocioso": carrega a onda já
       setPhase("covering");
       later(() => {
         navigate(to);
@@ -132,7 +152,15 @@ export default function WaveTransitionProvider({ children }) {
         {/* Entre páginas: véu de mármore + uma onda atravessando a tela */}
         <div className="veil" />
         <div className="wave">
-          <img src={wave} alt="" draggable="false" />
+          {waveLoaded && (
+            <img
+              src={wave}
+              width="1930"
+              height="634"
+              alt=""
+              draggable="false"
+            />
+          )}
         </div>
 
         {/* Carga / recarga do site: papel washi com o emblema */}

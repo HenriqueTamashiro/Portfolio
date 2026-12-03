@@ -13,7 +13,7 @@ export const Focus = styled.div`
     display: grid;
     justify-items: center;
     padding: clamp(5rem, 10vh, 6rem) 4vw 3rem;
-    background: rgba(5, 33, 63, 0.55);
+    background: rgba(${({ theme }) => theme.rgb.indigo}, 0.55);
     backdrop-filter: blur(4px);
   }
 
@@ -50,7 +50,7 @@ export const FocusArticle = styled.article`
   border: 1px solid ${({ theme }) => theme.palette.line};
   border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 30px 70px rgba(5, 33, 63, 0.35);
+  box-shadow: 0 30px 70px rgba(${({ theme }) => theme.rgb.indigo}, 0.35);
 
   &::before {
     content: "";

@@ -31,7 +31,7 @@ export const Articles = styled.section`
 
   &:hover {
     border-color: ${({ theme }) => theme.palette.gold}88;
-    box-shadow: 0 18px 36px rgba(10, 44, 96, 0.1);
+    box-shadow: 0 18px 36px rgba(${({ theme }) => theme.rgb.shadow}, 0.1);
     transform: translateY(-5px);
   }
 

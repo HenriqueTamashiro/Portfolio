@@ -4,6 +4,8 @@ import { useEffect } from "react";
 import ProjectTagIcon from "../ProjectTagIcon";
 import LazyVideo from "../LazyVideo";
 import Icon from "../Icon";
+import { useTheme } from "styled-components";
+import { themedMedia } from "../../assets/Media/Videos";
 
 const isVideo = (src = "") => /\.(mp4|webm|ogg)$/i.test(src);
 
@@ -14,6 +16,7 @@ export default function Cards({
   cardRef,
   progress,
 }) {
+  const { mode } = useTheme(); // "light" | "dark" (placeholder escuro)
   const PREVIEW_MAX = 140;
 
   function abbreviate(text, max = PREVIEW_MAX) {
@@ -80,7 +83,7 @@ export default function Cards({
               ) : (
                 <img
                   className="imageContainer"
-                  src={post.img}
+                  src={themedMedia(post.img, mode)}
                   alt={post.title}
                   onClick={() => handleClick(post.id)}
                   onLoad={() => progress.done(`media-${post.id}`)}

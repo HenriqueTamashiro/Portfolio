@@ -19,7 +19,7 @@ export const StyledBar = styled.div`
     stroke-linecap: round;
   }
   .bgBar {
-    stroke: #05050516;
+    stroke: ${({ theme }) => theme.palette.navy}16;
     stroke-width: 2;
     fill: none;
     stroke-linecap: round;

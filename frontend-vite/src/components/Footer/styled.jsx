@@ -13,8 +13,6 @@ const current = keyframes`
   100% { transform: translate3d(85px, 0, 0); }
 `;
 
-/* Cor do topo da barra: a última camada do mar usa a mesma → emenda invisível */
-const BAR_TOP = "#3f73ad";
 
 export const StyledFooter = styled.footer`
   --sea-h: clamp(150px, 16vw, 250px);
@@ -46,7 +44,7 @@ export const StyledFooter = styled.footer`
   /* Crista curvando para a direita, ancorada no canto esquerdo */
   .wave.left {
     left: -3vw;
-    /* largura medida pela altura do mar: a onda (proporção 0.77) sempre cabe */
+    /* largura medida pela altura do mar: a onda (proporção 0.73) sempre cabe */
     width: calc(var(--sea-h) * 1.12);
     --drift: 8px;
     --tilt: -0.8deg;
@@ -74,11 +72,11 @@ export const StyledFooter = styled.footer`
   .parallax > use {
     animation: ${current} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
   }
-  .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(29, 91, 163, 0.12); }
-  .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(199, 208, 221, 0.6); }
-  .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 15s; fill: rgba(29, 91, 163, 0.35); }
-  /* última camada = cor do topo da barra → o mar "vira" o rodapé */
-  .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; fill: ${BAR_TOP}; }
+  .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(${({ theme }) => theme.rgb.blue}, 0.12); }
+  .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(${({ theme }) => theme.rgb.mist}, 0.6); }
+  .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 15s; fill: rgba(${({ theme }) => theme.rgb.blue}, 0.35); }
+  /* última camada = cor do topo da barra (palette.barTop) → o mar "vira" o rodapé */
+  .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; fill: ${({ theme }) => theme.palette.barTop}; }
 
   /* ---------- Barra ---------- */
   .bar {
@@ -91,10 +89,10 @@ export const StyledFooter = styled.footer`
     padding: 1.6rem 1.25rem 1.3rem;
     background: linear-gradient(
       180deg,
-      ${BAR_TOP} 0%,
-      ${({ theme }) => theme.palette.blue} 100%
+      ${({ theme }) => theme.palette.barTop} 0%,
+      ${({ theme }) => theme.palette.barBottom} 100%
     );
-    color: ${({ theme }) => theme.palette.ivory};
+    color: ${({ theme }) => theme.palette.onBar};
   }
 
   /* Emblema "boiando" na emenda entre o mar e a barra */
@@ -110,7 +108,7 @@ export const StyledFooter = styled.footer`
     box-shadow:
       0 0 0 3px ${({ theme }) => theme.palette.paper},
       0 0 0 4px ${({ theme }) => theme.palette.gold},
-      0 6px 16px rgba(10, 44, 96, 0.3);
+      0 6px 16px rgba(${({ theme }) => theme.rgb.shadow}, 0.3);
   }
 
   .text-container {
@@ -132,8 +130,8 @@ export const StyledFooter = styled.footer`
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 253, 248, 0.45);
-    color: ${({ theme }) => theme.palette.ivory};
+    border: 1px solid rgba(${({ theme }) => theme.rgb.onBar}, 0.45);
+    color: ${({ theme }) => theme.palette.onBar};
     font-size: 0.95rem;
     text-decoration: none;
     transition:
@@ -143,9 +141,9 @@ export const StyledFooter = styled.footer`
   }
 
   .icon-container a:hover {
-    background: ${({ theme }) => theme.palette.ivory};
-    border-color: ${({ theme }) => theme.palette.ivory};
-    color: ${({ theme }) => theme.palette.blue};
+    background: ${({ theme }) => theme.palette.onBar};
+    border-color: ${({ theme }) => theme.palette.onBar};
+    color: ${({ theme }) => theme.palette.barBottom};
   }
 
   /* Celular: mar um pouco mais alto e ondas saindo mais pelas laterais */

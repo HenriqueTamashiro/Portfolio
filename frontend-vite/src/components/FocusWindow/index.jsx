@@ -3,8 +3,11 @@ import ReactPlayer from "react-player";
 import { Focus, FocusArticle } from "./styled";
 import ProjectTagIcon from "../ProjectTagIcon";
 import Icon from "../Icon";
+import { useTheme } from "styled-components";
+import { themedMedia } from "../../assets/Media/Videos";
 
 export default function FocusWindow({ onOff, post, onClose }) {
+  const { mode } = useTheme(); // "light" | "dark" (placeholder escuro)
   const [load, setLoad] = useState(false);
   const windowRef = useRef(null);
 
@@ -66,7 +69,7 @@ export default function FocusWindow({ onOff, post, onClose }) {
                   src={post.img}
                 />
               ) : (
-                <img src={post.img} alt={post.title} />
+                <img src={themedMedia(post.img, mode)} alt={post.title} />
               )}
             </div>
 

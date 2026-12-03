@@ -11,7 +11,7 @@ export const Nav = styled.nav`
   gap: clamp(12px, 3vw, 40px);
   padding: 0 clamp(16px, 4vw, 56px);
   z-index: 99;
-  background: rgba(250, 247, 239, 0.877);
+  background: rgba(${({ theme }) => theme.rgb.paper}, 0.877);
   backdrop-filter: blur(10px);
   transition:
     background 0.35s ease,
@@ -38,8 +38,8 @@ export const Nav = styled.nav`
   }
 
   &.scrolled {
-    background: rgba(250, 247, 239, 0.9);
-    box-shadow: 0 6px 24px rgba(10, 44, 96, 0.06);
+    background: rgba(${({ theme }) => theme.rgb.paper}, 0.9);
+    box-shadow: 0 6px 24px rgba(${({ theme }) => theme.rgb.shadow}, 0.06);
   }
   &.scrolled::after {
     opacity: 1;
@@ -167,12 +167,12 @@ export const Nav = styled.nav`
     border: 1.5px solid ${({ theme }) => theme.palette.gold};
     border-radius: 6px;
     font-family: ${({ theme }) => theme.fonts.sans};
-    font-size: 0.72rem;
+    font-size: 0.75rem; /* 12px: mínimo legível */
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: ${({ theme }) => theme.palette.goldDark};
-    background: rgba(255, 253, 248, 0.6);
+    background: rgba(${({ theme }) => theme.rgb.ivory}, 0.6);
     transition:
       background 0.3s ease,
       color 0.3s ease,
@@ -182,19 +182,44 @@ export const Nav = styled.nav`
   .cta:hover,
   .cta.active {
     background: ${({ theme }) => theme.palette.gold};
-    color: #fff;
-    box-shadow: 0 6px 18px rgba(192, 145, 58, 0.3);
+    color: ${({ theme }) => theme.palette.onAccent};
+    box-shadow: 0 6px 18px rgba(${({ theme }) => theme.rgb.gold}, 0.3);
   }
 
   /* ---------- Mobile ---------- */
+  /* Sol/lua: mesmo "moldura de ouro" do botão de menu */
+  .mode-toggle {
+    flex-shrink: 0;
+    display: inline-grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1.5px solid ${({ theme }) => theme.palette.gold}88;
+    border-radius: 8px;
+    background: rgba(${({ theme }) => theme.rgb.ivory}, 0.6);
+    color: ${({ theme }) => theme.palette.goldDark};
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition:
+      background 0.25s ease,
+      color 0.25s ease,
+      transform 0.4s ease;
+  }
+
+  .mode-toggle:hover {
+    background: ${({ theme }) => theme.palette.gold};
+    color: ${({ theme }) => theme.palette.onAccent};
+    transform: rotate(-18deg);
+  }
+
   .menu-toggle {
     display: none;
-    margin-left: auto;
     width: 42px;
     height: 42px;
     border: 1.5px solid ${({ theme }) => theme.palette.gold}88;
     border-radius: 8px;
-    background: rgba(255, 253, 248, 0.7);
+    background: rgba(${({ theme }) => theme.rgb.ivory}, 0.7);
     align-items: center;
     justify-content: center;
     flex-direction: column;
@@ -234,6 +259,11 @@ export const Nav = styled.nav`
       display: inline-flex;
     }
 
+    /* No celular: sol/lua empurra para a direita, ao lado do menu */
+    .mode-toggle {
+      margin-left: auto;
+    }
+
     .mobile-menu {
       position: absolute;
       top: 72px;
@@ -248,9 +278,9 @@ export const Nav = styled.nav`
       overflow: hidden;
       pointer-events: none;
       border-radius: 12px;
-      background: rgba(255, 253, 248, 0.97);
+      background: rgba(${({ theme }) => theme.rgb.ivory}, 0.97);
       border: 1px solid ${({ theme }) => theme.palette.gold}55;
-      box-shadow: 0 16px 40px rgba(10, 44, 96, 0.14);
+      box-shadow: 0 16px 40px rgba(${({ theme }) => theme.rgb.shadow}, 0.14);
       transition:
         max-height 260ms ease,
         opacity 200ms ease;

@@ -60,7 +60,7 @@ export const TechGridStyle = styled.section`
   .tech-card:hover {
     transform: translateY(-4px);
     border-color: ${({ theme }) => theme.palette.gold}88;
-    box-shadow: 0 14px 30px rgba(10, 44, 96, 0.08);
+    box-shadow: 0 14px 30px rgba(${({ theme }) => theme.rgb.shadow}, 0.08);
   }
 
   .tech-card:hover::before {
@@ -78,7 +78,7 @@ export const TechGridStyle = styled.section`
     box-shadow:
       inset 0 0 0 4px ${({ theme }) => theme.palette.ivory},
       inset 0 0 0 5px ${({ theme }) => theme.palette.gold}40;
-    background: radial-gradient(circle at 50% 35%, #ffffff 0%, ${({ theme }) =>
+    background: radial-gradient(circle at 50% 35%, ${({ theme }) => theme.palette.highlight} 0%, ${({ theme }) =>
         theme.palette.paperDeep} 100%);
     color: ${({ theme }) => theme.palette.navy};
     transition:

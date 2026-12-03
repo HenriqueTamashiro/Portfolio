@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, lazy, Suspense } from "react";
 import Hero from "../../components/Hero";
-import FocusWindow from "../../components/FocusWindow";
+// Modal (com react-player) só é baixado no 1º clique em "Veja mais"
+const FocusWindow = lazy(() => import("../../components/FocusWindow"));
 import Cards from "../../components/Cards";
 import Footer from "../../components/Footer";
 import LoaderWrapper from "../../components/LoaderWrapper/index";
@@ -12,6 +13,13 @@ import { Container, Content, ProjectsSection } from "./styled";
 
 export default function Home({ progress }) {
   const [focus, setFocus] = useState(false);
+  // Fica true no 1º clique e não volta: o modal continua montado depois de
+  // fechado (é ele que devolve o scroll do body ao fechar)
+  const [modalUsed, setModalUsed] = useState(false);
+  const openFocus = (value) => {
+    if (value) setModalUsed(true);
+    setFocus(value);
+  };
   const [content, setContent] = useState(null);
   const [cardId, setCardid] = useState(null);
   const [visibility, setVisibility] = useState(false);
@@ -66,17 +74,22 @@ export default function Home({ progress }) {
   return (
     <LoaderWrapper progress={progress}>
       <Container className={visibility ? "show" : "hide"}>
-        <FocusWindow
-          onOff={focus}
-          post={content}
-          onClose={() => {
-            setFocus(false);
-            cardRef.current[cardId]?.scrollIntoView({
-              behavior: "smooth",
-              block: "center",
-            });
-          }}
-        />
+        {modalUsed && (
+          // Suspense: enquanto o código do modal chega, não mostra nada
+          <Suspense fallback={null}>
+            <FocusWindow
+              onOff={focus}
+              post={content}
+              onClose={() => {
+                setFocus(false);
+                cardRef.current[cardId]?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "center",
+                });
+              }}
+            />
+          </Suspense>
+        )}
 
         {/* HERO */}
         <section className="hiddenSection">
@@ -95,7 +108,7 @@ export default function Home({ progress }) {
           <Content>
             <Cards
               setContent={setContent}
-              setFocus={setFocus}
+              setFocus={openFocus}
               setCardid={setCardid}
               cardRef={cardRef}
               progress={progress}

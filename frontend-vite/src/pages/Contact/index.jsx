@@ -4,8 +4,7 @@ import ContactForm from "../../components/Forms/Contact";
 import Footer from "../../components/Footer";
 import KintsugiBackdrop from "../../components/KintsugiBackdrop";
 import SectionTitle from "../../components/SectionTitle";
-import fuji from "../../assets/imgs/kintsugi/fuji.webp";
-import wavePair from "../../assets/imgs/kintsugi/wave-pair.webp";
+import { useTheme } from "styled-components";
 import { Container } from "./styled";
 import Icon from "../../components/Icon";
 
@@ -39,6 +38,7 @@ const channels = [
 ];
 
 export default function Contact({ progress }) {
+  const { fuji, wavePair } = useTheme().images; // versão do modo claro/escuro
   const [visibility, setVisibility] = useState(false);
 
   useEffect(() => {

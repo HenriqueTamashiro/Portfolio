@@ -8,6 +8,8 @@ import ProjectTagIcon from "../../components/ProjectTagIcon";
 import LazyVideo from "../../components/LazyVideo";
 import { Content, Holder } from "./styled";
 import Icon from "../../components/Icon";
+import { useTheme } from "styled-components";
+import { themedMedia } from "../../assets/Media/Videos";
 
 const isVideo = (src = "") => /\.(mp4|webm|ogg)$/i.test(src);
 const formatDate = (date) => (date ? new Date(date).toLocaleDateString("pt-BR") : "");
@@ -18,6 +20,7 @@ const sortedPosts = [...Posts].sort(
 );
 
 export default function Projects({ progress }) {
+  const { mode } = useTheme(); // "light" | "dark" (placeholder escuro)
   const [isVisible, setIsVisible] = useState(false);
   const [activeProjectId, setActiveProjectId] = useState(
     sortedPosts[0]?.id ?? null,
@@ -81,7 +84,10 @@ export default function Projects({ progress }) {
                     poster={activeProject.poster}
                   />
                 ) : (
-                  <img src={activeProject.img} alt={activeProject.title} />
+                  <img
+                    src={themedMedia(activeProject.img, mode)}
+                    alt={activeProject.title}
+                  />
                 )}
               </div>
 

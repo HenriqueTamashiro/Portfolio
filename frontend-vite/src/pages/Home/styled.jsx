@@ -113,7 +113,7 @@ export const ProjectsSection = styled.section`
     text-transform: uppercase;
     text-decoration: none;
     color: ${({ theme }) => theme.palette.goldDark};
-    background: rgba(255, 253, 248, 0.7);
+    background: rgba(${({ theme }) => theme.rgb.ivory}, 0.7);
     transition:
       background 0.3s ease,
       color 0.3s ease;
