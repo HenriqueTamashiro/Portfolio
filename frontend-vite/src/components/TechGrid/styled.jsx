@@ -13,9 +13,36 @@ export const TechGridStyle = styled.section`
     position: absolute;
     inset: 0;
     z-index: -1;
-    ${({ theme }) => seigaiha(theme.palette.paper, `${theme.palette.gold}12`, 90)}
+    ${({ theme }) =>
+      seigaiha(theme.palette.paper, `${theme.palette.gold}12`, 90)}
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
+  }
+
+  /*
+   * Emenda com o Hero: o mar dele termina na cor LISA do papel, e aqui começa
+   * o fundo da página (fibras + brilho), um pouco diferente → aparecia uma
+   * linha reta. Esta faixa começa na cor lisa e some aos poucos.
+   * ::after vem depois do ::before no mesmo z-index → fica por cima da estampa.
+   */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: clamp(120px, 14vw, 200px);
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      ${({ theme }) => theme.palette.paper} 0%,
+      ${({ theme }) => theme.palette.paper}00 100%
+    );
   }
 
   .tech-grid {
@@ -78,8 +105,11 @@ export const TechGridStyle = styled.section`
     box-shadow:
       inset 0 0 0 4px ${({ theme }) => theme.palette.ivory},
       inset 0 0 0 5px ${({ theme }) => theme.palette.gold}40;
-    background: radial-gradient(circle at 50% 35%, ${({ theme }) => theme.palette.highlight} 0%, ${({ theme }) =>
-        theme.palette.paperDeep} 100%);
+    background: radial-gradient(
+      circle at 50% 35%,
+      ${({ theme }) => theme.palette.highlight} 0%,
+      ${({ theme }) => theme.palette.paperDeep} 100%
+    );
     color: ${({ theme }) => theme.palette.navy};
     transition:
       color 0.35s ease,
