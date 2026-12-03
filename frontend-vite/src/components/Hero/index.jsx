@@ -59,7 +59,7 @@ export default function Hero({ progress }) {
 
       <div className="content">
         <p className="eyebrow">
-          Henrique Tamashiro · Forward Deployed Engineer
+          Henrique Tamashiro · Fullstack Developer
         </p>
 
         <div className="kanji">
