@@ -44,14 +44,19 @@ export const HeroStyle = styled.section`
   position: relative;
   isolation: isolate;
   min-height: 100svh;
-  padding: calc(64px + clamp(1rem, 4vh, 2.5rem)) 1.25rem calc(var(--sea-h) * 0.62);
+  padding: calc(64px + clamp(1rem, 4vh, 2.5rem)) 1.25rem
+    calc(var(--sea-h) * 0.62);
   display: grid;
   place-items: center;
   overflow: hidden;
   color: ${({ theme }) => theme.colors.textColor};
   /* Mármore kintsugi (do Figma) + um brilho suave no centro para o texto */
   background:
-    radial-gradient(ellipse 45% 40% at 50% 40%, ${({ theme }) => theme.palette.heroGlow} 0%, transparent 70%),
+    radial-gradient(
+      ellipse 45% 40% at 50% 40%,
+      ${({ theme }) => theme.palette.heroGlow} 0%,
+      transparent 70%
+    ),
     url(${({ theme }) => theme.images.marble}) center top / cover no-repeat,
     ${({ theme }) => theme.palette.paper};
 
@@ -65,7 +70,7 @@ export const HeroStyle = styled.section`
 
   .fuji {
     position: absolute;
-    left: 50%;
+    left: 51%;
     bottom: calc(var(--sea-h) * 0.55);
     width: min(78vw, 900px);
     height: auto; /* width/height no <img> só reservam a proporção */
@@ -93,12 +98,24 @@ export const HeroStyle = styled.section`
   &.live .content > * {
     animation: ${fadeUp} 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
   }
-  .content > :nth-child(1) { animation-delay: 0.15s; }
-  .content > :nth-child(2) { animation-delay: 0.3s; }
-  .content > :nth-child(3) { animation-delay: 0.55s; }
-  .content > :nth-child(4) { animation-delay: 0.7s; }
-  .content > :nth-child(5) { animation-delay: 0.85s; }
-  .content > :nth-child(6) { animation-delay: 1s; }
+  .content > :nth-child(1) {
+    animation-delay: 0.15s;
+  }
+  .content > :nth-child(2) {
+    animation-delay: 0.3s;
+  }
+  .content > :nth-child(3) {
+    animation-delay: 0.55s;
+  }
+  .content > :nth-child(4) {
+    animation-delay: 0.7s;
+  }
+  .content > :nth-child(5) {
+    animation-delay: 0.85s;
+  }
+  .content > :nth-child(6) {
+    animation-delay: 1s;
+  }
 
   .eyebrow {
     margin: 0 0 1.25rem;
@@ -120,7 +137,9 @@ export const HeroStyle = styled.section`
     width: 100%;
     height: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 14px 22px rgba(${({ theme }) => theme.rgb.shadow}, 0.14));
+    filter: drop-shadow(
+      0 14px 22px rgba(${({ theme }) => theme.rgb.shadow}, 0.14)
+    );
   }
 
   /* O brilho só aparece onde há kanji (máscara = a própria imagem) */
@@ -138,7 +157,8 @@ export const HeroStyle = styled.section`
     background-size: 250% 100%;
     /* Máscara só usa o contorno (alpha); vem do tema para reaproveitar o
        mesmo arquivo do <img> do kanji, que já está em cache */
-    -webkit-mask: url(${({ theme }) => theme.images.kanjiSm}) center / contain no-repeat;
+    -webkit-mask: url(${({ theme }) => theme.images.kanjiSm}) center / contain
+      no-repeat;
     mask: url(${({ theme }) => theme.images.kanjiSm}) center / contain no-repeat;
     mix-blend-mode: screen;
     animation: ${sheen} 7s ease-in-out 1.8s infinite;
@@ -301,21 +321,51 @@ export const HeroStyle = styled.section`
   .parallax > use {
     animation: ${current} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
   }
-  .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(${({ theme }) => theme.rgb.blue}, 0.10); }
-  .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(${({ theme }) => theme.rgb.mist}, 0.55); }
-  .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 15s; fill: rgba(${({ theme }) => theme.rgb.shadow}, 0.07); }
+  .parallax > use:nth-child(1) {
+    animation-delay: -2s;
+    animation-duration: 9s;
+    fill: rgba(${({ theme }) => theme.rgb.blue}, 0.1);
+  }
+  .parallax > use:nth-child(2) {
+    animation-delay: -3s;
+    animation-duration: 12s;
+    fill: rgba(${({ theme }) => theme.rgb.mist}, 0.55);
+  }
+  .parallax > use:nth-child(3) {
+    animation-delay: -4s;
+    animation-duration: 15s;
+    fill: rgba(${({ theme }) => theme.rgb.shadow}, 0.07);
+  }
   /* última camada = cor do papel → o hero "derrete" na próxima seção */
-  .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; fill: ${({ theme }) => theme.palette.paper}; }
+  .parallax > use:nth-child(4) {
+    animation-delay: -5s;
+    animation-duration: 22s;
+    fill: ${({ theme }) => theme.palette.paper};
+  }
 
   /* ---------- Responsivo ---------- */
   @media (max-width: 720px) {
     --sea-h: clamp(140px, 26vh, 220px);
 
-    .wave-slot.left { width: 64vw; left: -14vw; }
-    .wave-slot.right { width: 68vw; right: -16vw; }
-    .eyebrow { font-size: 0.75rem; letter-spacing: 0.12em; } /* ≥ 12px: legível */
-    .tagline { letter-spacing: 0.18em; }
-    .logotype { letter-spacing: 0.3em; margin-right: -0.3em; }
+    .wave-slot.left {
+      width: 64vw;
+      left: -14vw;
+    }
+    .wave-slot.right {
+      width: 68vw;
+      right: -16vw;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+    } /* ≥ 12px: legível */
+    .tagline {
+      letter-spacing: 0.18em;
+    }
+    .logotype {
+      letter-spacing: 0.3em;
+      margin-right: -0.3em;
+    }
     .btn {
       min-width: 0;
       flex: 1 1 150px;
