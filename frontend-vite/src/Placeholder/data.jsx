@@ -1,12 +1,18 @@
-import ImgTeste from "../assets/imgs/image.png";
-import Confidence from "../assets/imgs/Confidence.png";
-import { agendaVideo, apiVideo } from "../assets/Media/Videos/index";
+import Confidence from "../assets/imgs/confidence.webp";
+import {
+  agendaVideo,
+  apiVideo,
+  agendaPoster,
+  apiPoster,
+  videoEmBreve,
+} from "../assets/Media/Videos/index";
 
 export const Posts = [
   {
     id: 1,
     title: "Cadastro de alunos",
     img: apiVideo,
+    poster: apiPoster,
     textPreview:
       "O sistema consome uma API REST e permite realizar operações completas de CRUD de alunos, incluindo criação, edição, exclusão, listagem e upload de fotos.",
     text: [
@@ -48,12 +54,13 @@ export const Posts = [
     ],
     tags: ["express", "node", "redux", "axios", "mysql"],
     created_at: new Date("2024/10/28"),
-    link: "",
+    link: "https://github.com/HenriqueTamashiro/Alunos",
   },
   {
     id: 2,
     title: "Agenda",
     img: agendaVideo,
+    poster: agendaPoster,
     textPreview:
       "A aplicação consiste em uma API REST desenvolvida em Node.js responsável pelo gerenciamento de dados e recursos da aplicação. O sistema permite realizar operações completas de criação, edição, exclusão e listagem de registros, além do envio e gerenciamento de arquivos associados.",
 
@@ -154,5 +161,284 @@ export const Posts = [
     tags: ["express", "node"],
     created_at: new Date("2024/02/01"),
     link: "https://github.com/HenriqueTamashiro/Projeto-Conference",
+  },
+
+  /*
+   * ---------------------------------------------------------------------
+   * Projetos sem gravação ainda: `img: videoEmBreve` mostra o placeholder.
+   * Para trocar pelo vídeo real:
+   *   1. coloque o .mp4 em src/assets/Media/Videos/ (e a capa .webp, se tiver);
+   *   2. importe e exporte em src/assets/Media/Videos/index.jsx;
+   *   3. aqui: img: seuVideo, poster: suaCapa.
+   * Projetos de clientes usam nomes genéricos. Só repositórios públicos têm
+   * link; os privados ficam com link: "" (botão GitHub desativado) até
+   * serem abertos.
+   * ---------------------------------------------------------------------
+   */
+  {
+    id: 4,
+    title: "Bot de lembretes para Microsoft Teams",
+    img: videoEmBreve,
+    textPreview:
+      "Bot e aplicativo (aba) do Microsoft Teams que transformam uma frase como \"reunião do projeto amanhã às 14:30\" em um lembrete, avisando o usuário no chat na hora marcada.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Bot e aplicativo (aba) do Microsoft Teams que transformam uma frase como \"reunião do projeto amanhã às 14:30\" em um lembrete, avisando o usuário no chat na hora marcada. Também há um painel web dentro do próprio Teams para listar, editar e excluir lembretes.",
+      },
+      {
+        title: "Arquitetura",
+        content:
+          "Backend em NestJS organizado em módulos (bot, lembretes, usuários, calendário, autenticação e segurança). O Teams envia cada mensagem para o endpoint do bot, um parser extrai \"o quê\" e \"quando\", o serviço de lembretes persiste no PostgreSQL via Prisma e um agendador dispara a mensagem proativa no horário certo.",
+      },
+      {
+        title: "Integração com a Microsoft",
+        content:
+          "O bot usa o Bot Framework (botbuilder) com cards adaptativos e mensagens proativas. A aba usa o SDK do Teams (teams-js) para identificar o usuário, e o módulo de calendário consulta o Microsoft Graph. Fusos horários são tratados com date-fns-tz.",
+      },
+      {
+        title: "Segurança",
+        content:
+          "A identidade do usuário vem do token do Teams validado no servidor, nunca de um ID enviado pelo cliente. Senhas usam argon2, as rotas têm limite de requisições (throttler) e os dados de entrada passam por class-validator.",
+      },
+      {
+        title: "Frontend",
+        content:
+          "Painel em React + TypeScript + Vite com styled-components, animações com GSAP e o React Compiler para otimizar renderizações.",
+      },
+    ],
+    tags: ["nestjs", "typescript", "prisma", "postgresql", "react", "teams"],
+    created_at: new Date("2026/04/15"),
+    link: "",
+  },
+  {
+    id: 5,
+    title: "Bot de celebrações corporativas",
+    img: videoEmBreve,
+    textPreview:
+      "Bot do Microsoft Teams com painel web que publica automaticamente no canal da equipe os aniversários, o tempo de empresa e as datas especiais de cada colaborador.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Bot do Microsoft Teams com painel web que publica automaticamente no canal da equipe os aniversários, o tempo de empresa e as datas especiais de cada colaborador. Exemplo: em 10/02, às 9h, aparece no canal \"Hoje João completa 6 anos de empresa!\".",
+      },
+      {
+        title: "Multiempresa",
+        content:
+          "A mesma instalação atende várias empresas, cada uma com os próprios dados. Há três níveis de acesso: administrador da plataforma, administrador da empresa (RH) e colaborador, que apenas recebe as homenagens.",
+      },
+      {
+        title: "Arquitetura",
+        content:
+          "API em NestJS com Prisma e PostgreSQL. Um agendador (@nestjs/schedule) roda a cada 5 minutos, publica cada celebração no horário configurado e registra o que já foi enviado para nunca repetir uma mensagem.",
+      },
+      {
+        title: "Integrações",
+        content:
+          "Os colaboradores podem ser sincronizados do Microsoft Entra ID (nome, cargo, nascimento e admissão) ou importados de planilhas Excel. O painel faz login com a conta Microsoft (MSAL) e as mensagens de parabéns podem ser redigidas com IA (Claude).",
+      },
+      {
+        title: "Frontend",
+        content:
+          "Painel em React 19 + TypeScript + Vite com styled-components e React Router: dashboard, agenda, colaboradores, canais, avisos e configurações de IA.",
+      },
+    ],
+    tags: ["nestjs", "typescript", "prisma", "postgresql", "react", "teams", "claude"],
+    created_at: new Date("2026/11/12"),
+    link: "",
+  },
+  {
+    id: 6,
+    title: "Portal jurídico multiempresa com IA",
+    img: videoEmBreve,
+    textPreview:
+      "Plataforma para escritórios e empresas gerarem e acompanharem petições com apoio de IA, com usuários, cargos, créditos e arquivos separados por empresa.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Plataforma para escritórios e empresas gerarem e acompanharem petições com apoio de IA, com usuários, cargos, créditos e arquivos separados por empresa. Projeto desenvolvido para um cliente.",
+      },
+      {
+        title: "Arquitetura",
+        content:
+          "API em NestJS organizada por funcionalidades, com Prisma e PostgreSQL. Jobs de processamento rodam em segundo plano com Redis e ferramentas em Python, e os arquivos das empresas ficam no Azure Blob Storage.",
+      },
+      {
+        title: "Inteligência artificial",
+        content:
+          "Modelos de petição combinam fluxo, prompt e instruções de agente. A geração usa provedores de IA (OpenAI e Anthropic) configuráveis por empresa, com controle de créditos e de consumo de tokens. O resultado pode ser exportado para DOCX e PDF (Puppeteer).",
+      },
+      {
+        title: "Segurança",
+        content:
+          "Login com access e refresh token, MFA por e-mail, guards de permissão por perfil, recuperação de senha e criptografia AES-256-GCM das instruções de agente e das chaves de IA. As entradas são validadas com Zod.",
+      },
+      {
+        title: "Frontend",
+        content:
+          "Aplicação em React + TypeScript + Vite com telas de casos, precedentes, arquivos, equipe, dashboard da empresa e acompanhamento de jobs.",
+      },
+    ],
+    tags: ["nestjs", "typescript", "prisma", "postgresql", "redis", "openai", "claude", "react"],
+    created_at: new Date("2026/06/24"),
+    link: "",
+  },
+  {
+    id: 7,
+    title: "E-commerce de colecionáveis 3D",
+    img: videoEmBreve,
+    textPreview:
+      "Loja virtual de colecionáveis produzidos em impressão 3D, com catálogo filtrável, pedidos personalizados, checkout, área do cliente e painel administrativo.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Loja virtual de colecionáveis produzidos em impressão 3D, com catálogo filtrável, pedidos personalizados, checkout, área do cliente e painel administrativo. Projeto desenvolvido para um cliente.",
+      },
+      {
+        title: "Frontend",
+        content:
+          "React 19 + TypeScript + Vite com styled-components e React Router, recriado em alta fidelidade a partir do design original. Cada página tem seu index.tsx e um handler.ts com os hooks e o estado, separando a lógica da apresentação.",
+      },
+      {
+        title: "Backend",
+        content:
+          "API em NestJS com módulos de autenticação, usuários, perfil, produtos, pedidos, pagamentos, uploads e administração, usando Prisma com PostgreSQL.",
+      },
+      {
+        title: "Segurança",
+        content:
+          "Senhas com argon2, JWT, cabeçalhos de segurança com Helmet, limite de requisições com throttler e validação de todos os dados de entrada com class-validator. O preço do pedido é calculado no servidor, não confiado ao cliente.",
+      },
+    ],
+    tags: ["nestjs", "typescript", "prisma", "postgresql", "react", "styled-components"],
+    created_at: new Date("2026/06/23"),
+    link: "https://github.com/HenriqueTamashiro/savepoint3d-frontend",
+    // Vários repositórios: a página Projetos mostra um botão para cada
+    repos: [
+      { label: "Frontend", url: "https://github.com/HenriqueTamashiro/savepoint3d-frontend" },
+      { label: "Backend", url: "https://github.com/HenriqueTamashiro/savepoint3d-backend" },
+    ],
+  },
+  {
+    id: 8,
+    title: "App de agendamento para salão de beleza",
+    img: videoEmBreve,
+    textPreview:
+      "Aplicativo mobile para clientes agendarem serviços com os profissionais do salão, com avaliações, ofertas e painel do administrador.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Aplicativo mobile para clientes agendarem serviços com os profissionais do salão, com avaliações, ofertas e painel do administrador. Projeto desenvolvido para um cliente.",
+      },
+      {
+        title: "Aplicativo",
+        content:
+          "Feito com React Native e Expo (expo-router) em TypeScript, com navegação por abas, animações com Reanimated e ícones Lucide.",
+      },
+      {
+        title: "Backend em Clean Architecture",
+        content:
+          "API em Node.js + Express + Prisma + PostgreSQL dividida em domínio, casos de uso, infraestrutura e HTTP. Cada caso de uso tem uma única responsabilidade e os providers (hash, token, e-mail) são trocáveis sem alterar a regra de negócio, aplicando os princípios SOLID.",
+      },
+      {
+        title: "Segurança e observabilidade",
+        content:
+          "JWT com refresh token, bcrypt, Helmet, limite de requisições, validação com Zod e logs estruturados com Winston e Morgan.",
+      },
+    ],
+    tags: ["expo", "typescript", "node", "express", "prisma", "postgresql"],
+    created_at: new Date("2025/06/02"),
+    link: "https://github.com/HenriqueTamashiro/salaoAPP-Frontend",
+    // Vários repositórios: a página Projetos mostra um botão para cada
+    repos: [
+      { label: "Frontend", url: "https://github.com/HenriqueTamashiro/salaoAPP-Frontend" },
+      { label: "Backend", url: "https://github.com/HenriqueTamashiro/salaoApp-Backend" },
+    ],
+  },
+  {
+    id: 9,
+    title: "App de apadrinhamento para ONG",
+    img: videoEmBreve,
+    textPreview:
+      "Aplicativo que conecta padrinhos, afilhados e a equipe de uma instituição social, com acompanhamento das crianças, mensagens, fotos, eventos e notícias.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Aplicativo que conecta padrinhos, afilhados e a equipe de uma instituição social, com acompanhamento das crianças, mensagens, fotos, eventos e notícias. Projeto desenvolvido em equipe.",
+      },
+      {
+        title: "Aplicativo",
+        content:
+          "React Native com Expo e TypeScript, navegação com expo-router, dados com TanStack React Query e tRPC, tema claro e escuro e notificações.",
+      },
+      {
+        title: "Backend",
+        content:
+          "API em Node.js + Express com PostgreSQL e Prisma, autenticação com JWT e bcrypt, upload de fotos com Multer e mensagens em tempo real com Socket.IO. O banco roda localmente com Docker Compose.",
+      },
+    ],
+    tags: ["expo", "typescript", "node", "express", "prisma", "postgresql", "socketio", "docker"],
+    created_at: new Date("2026/08/10"),
+    link: "",
+  },
+  {
+    id: 10,
+    title: "Site institucional de advocacia",
+    img: videoEmBreve,
+    textPreview:
+      "Site institucional estático para um escritório de advocacia, construído a partir do manual de identidade visual da marca, com contato direto pelo WhatsApp.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Site institucional estático para um escritório de advocacia, construído a partir do manual de identidade visual da marca, com contato direto pelo WhatsApp. Projeto desenvolvido para um cliente.",
+      },
+      {
+        title: "Arquitetura",
+        content:
+          "React 19 + TypeScript + Vite com styled-components e React Router. O conteúdo (contatos, menu, áreas de atuação) fica separado em arquivos de dados, e um pequeno serviço monta o link do WhatsApp no lugar de uma API.",
+      },
+      {
+        title: "Publicação",
+        content:
+          "Gera arquivos estáticos que rodam em qualquer hospedagem; o fallback de rotas da SPA já vem configurado para Apache/LiteSpeed, Netlify e Cloudflare Pages. Os textos seguem as regras de publicidade da OAB.",
+      },
+    ],
+    tags: ["react", "typescript", "styled-components"],
+    created_at: new Date("2026/12/01"),
+    link: "",
+  },
+  {
+    id: 11,
+    title: "CMS de portfólio",
+    img: videoEmBreve,
+    textPreview:
+      "Gerenciador de conteúdo para portfólio: API com área administrativa para publicar posts e imagens, consumida por um frontend em React.",
+    text: [
+      {
+        title: "Resumo",
+        content:
+          "Gerenciador de conteúdo para portfólio: API com área administrativa para publicar posts e imagens, consumida por um frontend em React.",
+      },
+      {
+        title: "Backend",
+        content:
+          "NestJS com Prisma e PostgreSQL, módulos de autenticação, usuários, posts, uploads e administração. Senhas com argon2, sessão com JWT e validação com class-validator.",
+      },
+      {
+        title: "Frontend",
+        content:
+          "React + TypeScript + Vite. Em desenvolvimento, as chamadas para /api são encaminhadas pelo proxy do Vite ao backend, evitando problemas de CORS.",
+      },
+    ],
+    tags: ["nestjs", "typescript", "prisma", "postgresql", "react"],
+    created_at: new Date("2026/06/23"),
+    link: "",
   },
 ];

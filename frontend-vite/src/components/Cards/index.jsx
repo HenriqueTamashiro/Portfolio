@@ -2,6 +2,10 @@ import { StyledCards, Articles } from "./styled";
 import { Posts } from "../../Placeholder/data.jsx";
 import { useEffect } from "react";
 import ProjectTagIcon from "../ProjectTagIcon";
+import LazyVideo from "../LazyVideo";
+import Icon from "../Icon";
+
+const isVideo = (src = "") => /\.(mp4|webm|ogg)$/i.test(src);
 
 export default function Cards({
   setContent,
@@ -43,6 +47,8 @@ export default function Cards({
   useEffect(() => {
     slicedPosts.forEach((post) => {
       progress.register(`media-${post.id}`);
+      // Vídeo só baixa quando aparece na tela (LazyVideo): não segura o loading
+      if (isVideo(post.img)) progress.done(`media-${post.id}`);
     });
   }, []);
 
@@ -64,19 +70,13 @@ export default function Cards({
               ))}
             </div>
             <div className="mediaContainer">
-              {/\.(mp4|webm|ogg)$/i.test(post.img) ? (
-                <video
+              {isVideo(post.img) ? (
+                <LazyVideo
                   className="videoContainer"
                   src={post.img}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  disablePictureInPicture
+                  poster={post.poster}
                   onClick={() => handleClick(post.id)}
-                  onCanPlayThrough={() => progress.done(`media-${post.id}`)}
-                  onError={() => progress.done(`media-${post.id}`)}
-                ></video>
+                />
               ) : (
                 <img
                   className="imageContainer"
@@ -106,7 +106,7 @@ export default function Cards({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <i className="bi bi-github"></i>
+                  <Icon name="github" />
                   <span className="label">Github</span>
                 </a>
               ) : (
@@ -116,7 +116,7 @@ export default function Cards({
                   disabled
                   aria-label="Link do Github indisponível"
                 >
-                  <i className="bi bi-github"></i>
+                  <Icon name="github" />
                   <span className="label">Github</span>
                 </button>
               )}

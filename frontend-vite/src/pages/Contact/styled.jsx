@@ -122,13 +122,15 @@ export const Container = styled.div`
   .scene .fuji {
     width: 58%;
     bottom: 32%;
-    transform: translateX(-50%);
+    /* +3.8%: o pico fica 3.8% à esquerda do centro no arquivo da imagem */
+    transform: translateX(calc(-50% + 3.8%));
     opacity: 0.85;
   }
 
   .scene .waves {
     width: 100%;
     bottom: 0;
+    transform: translateX(-50%); /* centraliza mesmo sem a animação */
     transform-origin: 50% 100%;
     animation: ${swell} 3.2s ease-in-out infinite alternate;
   }

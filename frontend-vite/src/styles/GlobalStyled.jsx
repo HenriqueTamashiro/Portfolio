@@ -8,6 +8,46 @@ export default createGlobalStyle`
     box-sizing: border-box;
   }
 
+  /*
+   * Mini "reboot": só as regras do Bootstrap das quais o layout dependia.
+   * O Bootstrap inteiro (CSS + JS, ~240 kB) foi removido; estas linhas
+   * mantêm o visual idêntico. Seletores de elemento (p, h1...) perdem para
+   * as classes dos styled-components, então só valem onde nada foi definido.
+   */
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    line-height: 1.5;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  p {
+    margin-bottom: 1rem;
+  }
+  ol, ul {
+    padding-left: 2rem;
+    margin-bottom: 1rem;
+  }
+  img, svg {
+    vertical-align: middle;
+  }
+  label {
+    display: inline-block;
+  }
+  button {
+    border-radius: 0;
+  }
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
   body {
     font-family: ${({ theme }) => theme.fonts?.sans ?? '"Inter", sans-serif'};
     -webkit-font-smoothing: antialiased; /* traço mais limpo no Montserrat leve */

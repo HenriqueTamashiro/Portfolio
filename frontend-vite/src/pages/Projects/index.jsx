@@ -5,7 +5,9 @@ import KintsugiBackdrop from "../../components/KintsugiBackdrop";
 import SectionTitle from "../../components/SectionTitle";
 import { Posts } from "../../Placeholder/data.jsx";
 import ProjectTagIcon from "../../components/ProjectTagIcon";
+import LazyVideo from "../../components/LazyVideo";
 import { Content, Holder } from "./styled";
+import Icon from "../../components/Icon";
 
 const isVideo = (src = "") => /\.(mp4|webm|ogg)$/i.test(src);
 const formatDate = (date) => (date ? new Date(date).toLocaleDateString("pt-BR") : "");
@@ -74,13 +76,9 @@ export default function Projects({ progress }) {
               {/* key: troca de projeto recria a mídia (vídeo recomeça + fade) */}
               <div className="mediaContainer" key={activeProject.id}>
                 {isVideo(activeProject.img) ? (
-                  <video
+                  <LazyVideo
                     src={activeProject.img}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    disablePictureInPicture
+                    poster={activeProject.poster}
                   />
                 ) : (
                   <img src={activeProject.img} alt={activeProject.title} />
@@ -94,15 +92,23 @@ export default function Projects({ progress }) {
                     <h2>{activeProject.title}</h2>
                   </div>
 
-                  {activeProject.link && (
-                    <a
-                      className="github"
-                      href={activeProject.link}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <i className="bi bi-github" /> Ver no GitHub
-                    </a>
+                  {/* repos (frontend + backend) ou o link único */}
+                  {(activeProject.repos?.length || activeProject.link) && (
+                    <div className="repo-links">
+                      {(activeProject.repos ?? [
+                        { label: "Ver no GitHub", url: activeProject.link },
+                      ]).map((repo) => (
+                        <a
+                          key={repo.url}
+                          className="github"
+                          href={repo.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Icon name="github" /> {repo.label}
+                        </a>
+                      ))}
+                    </div>
                   )}
                 </header>
 

@@ -3,8 +3,6 @@ import { ThemeProvider } from "styled-components";
 import { kintsugiTheme } from "./styles/themes";
 
 import "./styles/Tailwind/tailwind.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.min.js";
 import AppRoutes from "./routes";
 import ScrollProgressBar from "./components/ScrollTracker/ProgressBar";
 import GlobalStyled from "./styles/GlobalStyled";

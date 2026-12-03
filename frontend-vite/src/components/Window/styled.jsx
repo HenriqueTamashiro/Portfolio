@@ -85,12 +85,16 @@ export const WindowLayout = styled.div`
   .fuji {
     width: calc(var(--d) * 0.7);
     bottom: calc(var(--d) * 0.2);
-    transform: translateX(-50%);
+    /* -50% centraliza a imagem; +6.5% (da largura do Fuji) leva o pico,
+       que fica 3.8% à esquerda no arquivo, para baixo do rosto da foto,
+       que fica um pouco à direita do centro do anel */
+    transform: translateX(calc(-50% + 6.5%));
   }
 
   .waves {
     width: 100%;
     bottom: 0;
+    transform: translateX(-50%); /* centraliza mesmo sem a animação */
     transform-origin: 50% 100%;
     animation: ${swell} 3.2s ease-in-out infinite alternate;
   }

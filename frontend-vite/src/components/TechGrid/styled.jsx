@@ -96,7 +96,7 @@ export const TechGridStyle = styled.section`
     height: 36px;
   }
 
-  .medallion i {
+  .medallion .icon {
     font-size: 1.9rem;
     line-height: 1;
   }
@@ -113,7 +113,9 @@ export const TechGridStyle = styled.section`
   /* Tablet e celular: cartões horizontais, 2 por linha (sem rolagem interna) */
   @media (max-width: 900px) {
     .tech-grid {
-      grid-template-columns: repeat(2, 1fr);
+      /* minmax(0, 1fr): a coluna pode ficar menor que a palavra mais longa
+         (1fr sozinho = minmax(auto, 1fr) e "POSTGRESQL" alargava a página) */
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       max-width: 560px;
     }
 
@@ -140,13 +142,37 @@ export const TechGridStyle = styled.section`
       height: 26px;
     }
 
-    .medallion i {
+    .medallion .icon {
       font-size: 1.4rem;
     }
 
     .tech-name {
       font-size: 0.68rem;
       letter-spacing: 0.12em;
+      min-width: 0;
+      overflow-wrap: anywhere; /* último recurso: nunca vaza do cartão */
+    }
+  }
+
+  /* Celulares estreitos: medalhão e espaços menores para o nome caber */
+  @media (max-width: 420px) {
+    .tech-card {
+      gap: 0.6rem;
+      padding: 0.7rem;
+    }
+
+    .medallion {
+      width: 44px;
+      height: 44px;
+    }
+
+    .tech-icon {
+      width: 22px;
+      height: 22px;
+    }
+
+    .tech-name {
+      letter-spacing: 0.06em;
     }
   }
 

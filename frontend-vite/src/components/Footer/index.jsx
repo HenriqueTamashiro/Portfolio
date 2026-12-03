@@ -1,20 +1,61 @@
+import { useId } from "react";
 import emblem from "../../assets/imgs/kintsugi/emblem.webp";
+import waveLeft from "../../assets/imgs/kintsugi/wave-great.webp";
+import waveRight from "../../assets/imgs/kintsugi/wave-right.webp";
 import { StyledFooter } from "./styled";
+import Icon from "../Icon";
 
 /*
- * Rodapé (print do Sobre no Figma):
- *   faixa de aquarela → fio de ouro com o emblema no meio → barra azul
+ * Rodapé com o mesmo mar da base do Hero:
+ *   ondas grandes nas laterais + linhas de água em camadas (paralaxe)
+ *   → a última camada tem a cor da barra azul, então o mar "vira" o rodapé
+ *   → emblema sobre a junção → barra com direitos e redes
  */
 export default function Footer() {
+  const waveId = `footer-${useId().replace(/:/g, "")}`; // ids de SVG não aceitam ":"
+
   return (
     <StyledFooter>
-      <div className="wash" aria-hidden="true" />
+      <div className="sea" aria-hidden="true">
+        <img
+          className="wave left"
+          src={waveLeft}
+          alt=""
+          draggable="false"
+          loading="lazy"
+        />
+        <img
+          className="wave right"
+          src={waveRight}
+          alt=""
+          draggable="false"
+          loading="lazy"
+        />
 
-      <div className="seam" aria-hidden="true">
-        <img src={emblem} alt="" draggable="false" />
+        <svg
+          className="ripples"
+          viewBox="0 24 150 28"
+          preserveAspectRatio="none"
+          shapeRendering="auto"
+        >
+          <defs>
+            <path
+              id={waveId}
+              d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"
+            />
+          </defs>
+          <g className="parallax">
+            <use href={`#${waveId}`} x="48" y="0" />
+            <use href={`#${waveId}`} x="48" y="3" />
+            <use href={`#${waveId}`} x="48" y="5" />
+            <use href={`#${waveId}`} x="48" y="7" />
+          </g>
+        </svg>
       </div>
 
       <div className="bar">
+        <img className="emblem" src={emblem} alt="" aria-hidden="true" />
+
         <p className="text-container">
           © 2026 Tamashiro Dev. Todos os direitos reservados.
         </p>
@@ -25,7 +66,7 @@ export default function Footer() {
             rel="noreferrer"
             aria-label="LinkedIn"
           >
-            <i className="bi bi-linkedin" />
+            <Icon name="linkedin" />
           </a>
           <a
             href="https://github.com/HenriqueTamashiro"
@@ -33,7 +74,7 @@ export default function Footer() {
             rel="noreferrer"
             aria-label="GitHub"
           >
-            <i className="bi bi-github" />
+            <Icon name="github" />
           </a>
         </div>
       </div>

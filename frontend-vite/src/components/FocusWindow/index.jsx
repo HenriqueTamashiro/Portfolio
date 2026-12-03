@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import ReactPlayer from "react-player";
 import { Focus, FocusArticle } from "./styled";
 import ProjectTagIcon from "../ProjectTagIcon";
+import Icon from "../Icon";
 
 export default function FocusWindow({ onOff, post, onClose }) {
   const [load, setLoad] = useState(false);
@@ -51,17 +52,17 @@ export default function FocusWindow({ onOff, post, onClose }) {
               onClick={onClose}
               aria-label="Fechar"
             >
-              <i className="bi bi-x-lg" />
+              <Icon name="x-lg" />
             </button>
 
             <div className="media">
               {/\.(mp4|webm|ogg)$/i.test(post.img) ? (
                 <ReactPlayer
+                  light={post.poster ?? false}
                   autoPlay={false}
                   controls
                   width="100%"
                   height="100%"
-                  playIcon
                   src={post.img}
                 />
               ) : (

@@ -42,8 +42,10 @@ export default function Window({ img, progress }) {
 
         <p className="presentation">
           Meu nome é Henrique Tamashiro, sou Forward Deployed Engineer com
-          experiência em frontend e backend, trabalhando principalmente com
-          JavaScript e TypeScript.
+          experiência em frontend, backend e mobile, trabalhando principalmente
+          com TypeScript, React e NestJS. Construo soluções de ponta a ponta,
+          de bots para Microsoft Teams a plataformas com inteligência
+          artificial.
         </p>
 
         <ul className="areas">

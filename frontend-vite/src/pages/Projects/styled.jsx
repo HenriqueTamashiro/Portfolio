@@ -100,6 +100,12 @@ export const Holder = styled.div`
     color: ${({ theme }) => theme.palette.navy};
   }
 
+  .repo-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
   .github {
     display: inline-flex;
     align-items: center;
@@ -297,20 +303,19 @@ export const Holder = styled.div`
       padding: 1rem;
     }
 
+    /* Lista vertical compacta (antes era um carrossel lateral que deixava o
+       próximo item cortado na borda): só número, título e data */
     .projectList {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(240px, 80%);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 0.4rem;
-    }
-
-    .projectList li {
-      scroll-snap-align: start;
+      gap: 0.25rem;
     }
 
     .projectItem {
-      height: 100%;
+      padding: 0.6rem 0.75rem;
+      align-items: center;
+    }
+
+    .item-preview {
+      display: none;
     }
   }
 

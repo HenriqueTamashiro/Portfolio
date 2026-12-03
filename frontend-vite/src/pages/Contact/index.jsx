@@ -7,32 +7,33 @@ import SectionTitle from "../../components/SectionTitle";
 import fuji from "../../assets/imgs/kintsugi/fuji.webp";
 import wavePair from "../../assets/imgs/kintsugi/wave-pair.webp";
 import { Container } from "./styled";
+import Icon from "../../components/Icon";
 
 const channels = [
   {
     label: "Telefone",
     value: "(11) 98485-4733",
     href: "tel:+5511984854733",
-    icon: "bi-telephone",
+    icon: "telephone",
   },
   {
     label: "E-mail",
     value: "tamashirodev@outlook.com",
     href: "mailto:tamashirodev@outlook.com",
-    icon: "bi-envelope-at",
+    icon: "envelope-at",
   },
   {
     label: "LinkedIn",
     value: "in/henrique-tamashiro",
     href: "https://www.linkedin.com/in/henrique-tamashiro/",
-    icon: "bi-linkedin",
+    icon: "linkedin",
     external: true,
   },
   {
     label: "GitHub",
     value: "HenriqueTamashiro",
     href: "https://github.com/HenriqueTamashiro",
-    icon: "bi-github",
+    icon: "github",
     external: true,
   },
 ];
@@ -89,7 +90,7 @@ export default function Contact({ progress }) {
                       {...(c.external && { target: "_blank", rel: "noreferrer" })}
                     >
                       <span className="medallion" aria-hidden="true">
-                        <i className={`bi ${c.icon}`} />
+                        <Icon name={c.icon} />
                       </span>
                       <span className="channel-text">
                         <span className="channel-label">{c.label}</span>

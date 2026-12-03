@@ -173,7 +173,7 @@ export const Articles = styled.section`
     border-right: 1px solid ${({ theme }) => theme.palette.line};
   }
 
-  .tab i {
+  .tab .icon {
     font-size: 0.95rem;
   }
 

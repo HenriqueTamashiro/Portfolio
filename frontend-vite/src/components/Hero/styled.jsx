@@ -318,10 +318,17 @@ export const HeroStyle = styled.section`
     .btn {
       min-width: 0;
       flex: 1 1 150px;
-      padding: 0.85em 1em;
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
+      padding: 1em 1.2em;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
       white-space: nowrap;
+    }
+  }
+
+  /* Celular estreito: lado a lado o texto vazava do botão → um por linha */
+  @media (max-width: 420px) {
+    .btn {
+      flex-basis: 100%;
     }
   }
 
