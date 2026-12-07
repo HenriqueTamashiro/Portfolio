@@ -1,5 +1,4 @@
 import styled, { keyframes } from "styled-components";
-import { rippleCurrent } from "../Ripples/shape";
 
 /* ---------- Movimentos sutis ---------- */
 
@@ -23,9 +22,17 @@ const fadeUp = keyframes`
 `;
 
 /* Reflexo dourado que atravessa o kanji de tempos em tempos */
+/*
+ * Brilho atravessando o kanji. Move a FAIXA com transform (a GPU só desliza
+ * uma camada já pintada). Antes animava background-position, o que obrigava
+ * o navegador a repintar o kanji mascarado a cada quadro — inclusive durante
+ * a rolagem, travando no celular.
+ * Faixa = 250% da largura do kanji: -96% a deixa toda à esquerda (fora),
+ * 36% a leva toda para a direita (o mesmo percurso do background 160% → -60%).
+ */
 const sheen = keyframes`
-  0%, 62%  { background-position: 160% 0; }
-  100%     { background-position: -60% 0; }
+  0%, 62%  { transform: translate3d(-96%, 0, 0); }
+  100%     { transform: translate3d(36%, 0, 0); }
 `;
 
 export const HeroStyle = styled.section`
@@ -140,25 +147,32 @@ export const HeroStyle = styled.section`
     );
   }
 
-  /* O brilho só aparece onde há kanji (máscara = a própria imagem) */
-  .kanji::after {
-    content: "";
+  /* O brilho só aparece onde há kanji (máscara = a própria imagem).
+     .sheen = janela parada com a máscara; ::before = faixa de luz que desliza */
+  .kanji .sheen {
     position: absolute;
     inset: 0;
+    overflow: hidden;
     pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      transparent 42%,
-      rgba(255, 236, 190, 0.75) 50%,
-      transparent 58%
-    );
-    background-size: 250% 100%;
     /* Máscara só usa o contorno (alpha); vem do tema para reaproveitar o
        mesmo arquivo do <img> do kanji, que já está em cache */
     -webkit-mask: url(${({ theme }) => theme.images.kanjiSm}) center / contain
       no-repeat;
     mask: url(${({ theme }) => theme.images.kanjiSm}) center / contain no-repeat;
     mix-blend-mode: screen;
+  }
+  .kanji .sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 250%;
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgba(255, 236, 190, 0.75) 50%,
+      transparent 58%
+    );
+    transform: translate3d(-96%, 0, 0); /* parado = fora do kanji */
     animation: ${sheen} 7s ease-in-out 1.8s infinite;
   }
 
@@ -322,29 +336,19 @@ export const HeroStyle = styled.section`
     height: clamp(60px, 11vh, 125px);
   }
 
-  .parallax > use {
-    animation: ${rippleCurrent} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+  /* Cor de cada camada das linhas de água (formato/animação: ../Ripples) */
+  .ripples > :nth-child(1) {
+    background-color: rgba(${({ theme }) => theme.rgb.blue}, 0.1);
   }
-  .parallax > use:nth-child(1) {
-    animation-delay: -2s;
-    animation-duration: 9s;
-    fill: rgba(${({ theme }) => theme.rgb.blue}, 0.1);
+  .ripples > :nth-child(2) {
+    background-color: rgba(${({ theme }) => theme.rgb.mist}, 0.55);
   }
-  .parallax > use:nth-child(2) {
-    animation-delay: -3s;
-    animation-duration: 12s;
-    fill: rgba(${({ theme }) => theme.rgb.mist}, 0.55);
-  }
-  .parallax > use:nth-child(3) {
-    animation-delay: -4s;
-    animation-duration: 15s;
-    fill: rgba(${({ theme }) => theme.rgb.shadow}, 0.07);
+  .ripples > :nth-child(3) {
+    background-color: rgba(${({ theme }) => theme.rgb.shadow}, 0.07);
   }
   /* última camada = cor do papel → o hero "derrete" na próxima seção */
-  .parallax > use:nth-child(4) {
-    animation-delay: -5s;
-    animation-duration: 22s;
-    fill: ${({ theme }) => theme.palette.paper};
+  .ripples > :nth-child(4) {
+    background-color: ${({ theme }) => theme.palette.paper};
   }
 
   /* ---------- Responsivo ---------- */
@@ -403,8 +407,7 @@ export const HeroStyle = styled.section`
   /* ---------- Acessibilidade: sem movimento contínuo ---------- */
   @media (prefers-reduced-motion: reduce) {
     .wave-slot img,
-    .kanji::after,
-    .parallax > use {
+    .kanji .sheen::before {
       animation: none;
     }
     &.live .content > *,

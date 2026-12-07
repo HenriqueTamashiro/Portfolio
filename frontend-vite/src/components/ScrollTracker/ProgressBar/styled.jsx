@@ -25,8 +25,23 @@ export const StyledBar = styled.div`
     stroke-linecap: round;
   }
 
+  .progress-bar {
+    position: relative;
+    width: 100%;
+  }
+
   .progress-svg {
+    display: block;
     width: 100%;
     height: 26px;
+  }
+
+  /* Trilho preenchido: esticado da esquerda (0 → 1) pelo index.jsx */
+  .progress-svg.fill {
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    will-change: transform;
   }
 `;

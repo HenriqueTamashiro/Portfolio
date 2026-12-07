@@ -74,6 +74,7 @@ export default function Hero({ progress }) {
             draggable="false"
             {...track("hero-kanji")}
           />
+          <span className="sheen" aria-hidden="true" />
         </div>
 
         <h1 className="logotype">Tamashiro Dev</h1>

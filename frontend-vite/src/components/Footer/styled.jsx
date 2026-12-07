@@ -1,5 +1,4 @@
 import styled, { keyframes } from "styled-components";
-import { rippleCurrent } from "../Ripples/shape";
 
 /* Mesmo balanço das ondas do Hero (sobe, desliza e inclina a partir da base) */
 const swell = keyframes`
@@ -67,14 +66,12 @@ export const StyledFooter = styled.footer`
     height: clamp(60px, 8vw, 125px); /* ondas maiores = faixa mais alta (ver Ripples/shape.js) */
   }
 
-  .parallax > use {
-    animation: ${rippleCurrent} 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
-  }
-  .parallax > use:nth-child(1) { animation-delay: -2s; animation-duration: 9s; fill: rgba(${({ theme }) => theme.rgb.blue}, 0.12); }
-  .parallax > use:nth-child(2) { animation-delay: -3s; animation-duration: 12s; fill: rgba(${({ theme }) => theme.rgb.mist}, 0.6); }
-  .parallax > use:nth-child(3) { animation-delay: -4s; animation-duration: 15s; fill: rgba(${({ theme }) => theme.rgb.blue}, 0.35); }
+  /* Cor de cada camada das linhas de água (formato/animação: ../Ripples) */
+  .ripples > :nth-child(1) { background-color: rgba(${({ theme }) => theme.rgb.blue}, 0.12); }
+  .ripples > :nth-child(2) { background-color: rgba(${({ theme }) => theme.rgb.mist}, 0.6); }
+  .ripples > :nth-child(3) { background-color: rgba(${({ theme }) => theme.rgb.blue}, 0.35); }
   /* última camada = cor do topo da barra (palette.barTop) → o mar "vira" o rodapé */
-  .parallax > use:nth-child(4) { animation-delay: -5s; animation-duration: 22s; fill: ${({ theme }) => theme.palette.barTop}; }
+  .ripples > :nth-child(4) { background-color: ${({ theme }) => theme.palette.barTop}; }
 
   /* ---------- Barra ---------- */
   .bar {
@@ -153,8 +150,7 @@ export const StyledFooter = styled.footer`
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wave,
-    .parallax > use {
+    .wave {
       animation: none;
     }
   }

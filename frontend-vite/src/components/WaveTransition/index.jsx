@@ -12,6 +12,7 @@ const MIN_HOLD_MS = 350; // tempo mínimo coberto (evita "piscar")
 const MAX_HOLD_MS = 2600; // se a página nunca avisar que carregou, revela assim mesmo
 const SPLASH_MIN_MS = 300; // splash fica pelo menos isso (não "pisca"); era 900, encurtado pelo LCP
 const SPLASH_OUT_MS = 400; // fade de saída do splash (= animação splashOut em ./styled.jsx)
+const QUIET_MS = 1500; // a onda (~1 MB) só começa a baixar após esse tempo sem rolagem
 
 function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -60,6 +61,12 @@ export default function WaveTransitionProvider({ children }) {
    * no DOM só quando o site fica ocioso depois do splash, e é decodificada
    * nesse momento: a 1ª transição continua sem engasgo.
    */
+  /*
+   * E só quando a página está QUIETA: cada rolagem adia a carga por mais
+   * QUIET_MS. No celular em 4G o download (~5s) + a decodificação (imagem de
+   * ~41 MB descomprimida) caíam bem na 1ª rolagem logo abaixo do Hero → engasgo.
+   * Clicar num link antes disso carrega na hora (ver navigateTo).
+   */
   const [waveLoaded, setWaveLoaded] = useState(false);
   useEffect(() => {
     if (waveLoaded || phase !== "idle") return undefined;
@@ -69,14 +76,30 @@ export default function WaveTransitionProvider({ children }) {
       img.decode?.().catch(() => {});
       setWaveLoaded(true);
     };
-    // requestIdleCallback: roda quando o navegador não tem nada urgente
-    // (o Safari não tem → setTimeout como reserva)
-    if ("requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(load, { timeout: 2000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const id = setTimeout(load, 300);
-    return () => clearTimeout(id);
+    let timer;
+    let idleId;
+    const cancel = () => {
+      clearTimeout(timer);
+      if (idleId) window.cancelIdleCallback?.(idleId);
+    };
+    // Reinicia a contagem a cada rolagem; depois de QUIET_MS parado, espera o
+    // navegador ficar ocioso (requestIdleCallback; o Safari não tem → direto)
+    const schedule = () => {
+      cancel();
+      timer = setTimeout(() => {
+        if ("requestIdleCallback" in window) {
+          idleId = window.requestIdleCallback(load, { timeout: 2000 });
+        } else {
+          load();
+        }
+      }, QUIET_MS);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      cancel();
+      window.removeEventListener("scroll", schedule);
+    };
   }, [phase, waveLoaded, wave]);
 
   // Idempotente: só a PRIMEIRA chamada agenda a saída. Chamadas repetidas

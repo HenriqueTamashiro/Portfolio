@@ -147,18 +147,22 @@ export default createGlobalStyle`
     transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
     will-change: opacity, transform;
   }
+  /*
+   * Sem visibility: hidden de propósito: com ele o navegador NÃO pinta a
+   * seção escondida, e toda a pintura (TechGrid, Timeline...) caía de uma vez
+   * no instante da revelação, bem no meio da rolagem → engasgo no celular.
+   * Com opacity: 0 ela já fica pintada antes e a revelação só muda a opacidade.
+   */
   .hiddenSection {
     opacity: 0;
     transform: translateY(10px);
     pointer-events: none;
-    visibility: hidden;
   }
   .showSection {
     opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
     z-index: 0;
-    visibility: visible;
   }
   .show {
     opacity: 1;

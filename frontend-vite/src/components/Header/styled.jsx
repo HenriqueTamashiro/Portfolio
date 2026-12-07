@@ -45,6 +45,20 @@ export const Nav = styled.nav`
     opacity: 1;
   }
 
+  /*
+   * Celular/tablet: o blur de um cabeçalho FIXO é refeito pela GPU a cada
+   * quadro da rolagem (o conteúdo atrás dele muda sempre) → pesa em GPU fraca.
+   * Sem blur, o fundo um pouco mais opaco esconde o conteúdo do mesmo jeito.
+   * (Depois do .scrolled para valer também no estado rolado.)
+   */
+  @media (hover: none) and (pointer: coarse) {
+    &,
+    &.scrolled {
+      backdrop-filter: none;
+      background: rgba(${({ theme }) => theme.rgb.paper}, 0.95);
+    }
+  }
+
   a {
     text-decoration: none;
   }
